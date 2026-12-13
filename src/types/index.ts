@@ -14,7 +14,17 @@ export type GameDifficulty = 'easy' | 'medium' | 'hard';
 
 export type GameStatus = 'available' | 'featured' | 'new';
 
-export type ScoreUnit = 'pts' | 'ms' | 'moves' | 'wins' | 'cases' | 'fish' | 'harvest' | 'stars';
+export type ScoreUnit =
+  | 'pts'
+  | 'ms'
+  | 'moves'
+  | 'wins'
+  | 'cases'
+  | 'fish'
+  | 'harvest'
+  | 'stars'
+  | 'floors'
+  | 'waves';
 
 export interface LocalizedText {
   id: string;
@@ -73,7 +83,8 @@ export interface AchievementDefinition {
     | 'specific_game_win'
     | 'daily_challenge'
     | 'favorites_count'
-    | 'level_reached';
+    | 'level_reached'
+    | 'streak_days';
   targetValue: number;
   targetCategory?: GameCategory;
   targetGameId?: string;
@@ -120,6 +131,12 @@ export interface DailyChallengeState {
   maxDateSeen: string;
 }
 
+export interface PlayStreakState {
+  currentDays: number;
+  longestDays: number;
+  lastPlayDateKey: string;
+}
+
 export interface PlayerProgress {
   schemaVersion: number;
   xp: number;
@@ -131,6 +148,7 @@ export interface PlayerProgress {
   perGameStats: Record<string, PerGameStat>;
   gameSaves: Record<string, unknown>;
   dailyChallenge: DailyChallengeState;
+  streak: PlayStreakState;
 }
 
 export interface NightverseSaveBundle {

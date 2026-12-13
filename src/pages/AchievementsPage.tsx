@@ -1,5 +1,24 @@
 import React from 'react';
-import { Award, Brain, CalendarCheck, Compass, Flame, Gamepad2, Grid3x3, Heart, Lock, Moon, Puzzle, Search, Sparkles } from 'lucide-react';
+import {
+  Award,
+  BookOpen,
+  Brain,
+  CalendarCheck,
+  Compass,
+  Crown,
+  Flame,
+  Gamepad2,
+  Grid3x3,
+  Heart,
+  KeyRound,
+  Lock,
+  Moon,
+  Puzzle,
+  Search,
+  Shield,
+  Sparkles,
+  Zap,
+} from 'lucide-react';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { TRANSLATIONS } from '../data/i18n';
 import type { Language, PlayerProgress } from '../types';
@@ -23,6 +42,11 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Heart,
   Award,
   Flame,
+  Shield,
+  KeyRound,
+  BookOpen,
+  Crown,
+  Zap,
 };
 
 export const AchievementsPage: React.FC<AchievementsPageProps> = ({ language, progress }) => {

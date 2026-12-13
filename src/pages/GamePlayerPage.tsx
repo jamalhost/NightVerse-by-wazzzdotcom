@@ -26,39 +26,53 @@ import type {
 const SnakeGame = lazy(() => import('../games/arcade/SnakeGame'));
 const PongGame = lazy(() => import('../games/arcade/PongGame'));
 const BreakoutGame = lazy(() => import('../games/arcade/BreakoutGame'));
+const StarDodgeGame = lazy(() => import('../games/arcade/StarDodgeGame'));
 const Game2048 = lazy(() => import('../games/puzzle/Game2048'));
 const MemoryMatchGame = lazy(() => import('../games/puzzle/MemoryMatchGame'));
 const SudokuGame = lazy(() => import('../games/puzzle/SudokuGame'));
 const SlidingPuzzleGame = lazy(() => import('../games/puzzle/SlidingPuzzleGame'));
+const MinesweeperGame = lazy(() => import('../games/puzzle/MinesweeperGame'));
+const LightsOutGame = lazy(() => import('../games/puzzle/LightsOutGame'));
 const TicTacToeGame = lazy(() => import('../games/casual/TicTacToeGame'));
 const ReactionTestGame = lazy(() => import('../games/casual/ReactionTestGame'));
+const ColorMatchGame = lazy(() => import('../games/casual/ColorMatchGame'));
 const NumberGuessGame = lazy(() => import('../games/quiz/NumberGuessGame'));
 const WordGuessGame = lazy(() => import('../games/quiz/WordGuessGame'));
+const MidnightTriviaGame = lazy(() => import('../games/quiz/MidnightTriviaGame'));
 const MazeEscapeGame = lazy(() => import('../games/adventure/MazeEscapeGame'));
+const DungeonHopGame = lazy(() => import('../games/adventure/DungeonHopGame'));
 const HiddenObjectsGame = lazy(() => import('../games/mystery/HiddenObjectsGame'));
 const MiniDetectiveGame = lazy(() => import('../games/mystery/MiniDetectiveGame'));
 const NightFishingGame = lazy(() => import('../games/simulation/NightFishingGame'));
 const CozyGardenGame = lazy(() => import('../games/simulation/CozyGardenGame'));
 const StarlightConnectGame = lazy(() => import('../games/relaxing/StarlightConnectGame'));
+const ZenMandalaGame = lazy(() => import('../games/relaxing/ZenMandalaGame'));
 
 const GAME_COMPONENTS: Record<string, React.LazyExoticComponent<React.FC<GameComponentProps>>> = {
   snake: SnakeGame,
   pong: PongGame,
   breakout: BreakoutGame,
+  'star-dodge': StarDodgeGame,
   '2048': Game2048,
   'memory-match': MemoryMatchGame,
   sudoku: SudokuGame,
   'sliding-puzzle': SlidingPuzzleGame,
+  minesweeper: MinesweeperGame,
+  'lights-out': LightsOutGame,
   'tic-tac-toe': TicTacToeGame,
   'reaction-test': ReactionTestGame,
+  'color-match': ColorMatchGame,
   'number-guess': NumberGuessGame,
   'word-guess': WordGuessGame,
+  'midnight-trivia': MidnightTriviaGame,
   'maze-escape': MazeEscapeGame,
+  'dungeon-hop': DungeonHopGame,
   'hidden-objects': HiddenObjectsGame,
   'mini-detective': MiniDetectiveGame,
   'night-fishing': NightFishingGame,
   'cozy-garden': CozyGardenGame,
   'starlight-connect': StarlightConnectGame,
+  'zen-mandala': ZenMandalaGame,
 };
 
 interface GamePlayerPageProps {
@@ -181,6 +195,9 @@ export const GamePlayerPage: React.FC<GamePlayerPageProps> = ({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
       if (!hasStarted && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
         handleStart();
@@ -191,7 +208,6 @@ export const GamePlayerPage: React.FC<GamePlayerPageProps> = ({
         setIsPaused((p) => !p);
       }
       if (hasStarted && e.key.toLowerCase() === 'r' && !e.metaKey && !e.ctrlKey) {
-        // Skip 'r' shortcut in word-guess where user types letters
         if (gameId !== 'word-guess') {
           e.preventDefault();
           handleRestart();

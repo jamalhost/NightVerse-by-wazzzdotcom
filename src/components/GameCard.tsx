@@ -1,6 +1,6 @@
 import React from 'react';
 import { Heart, Play } from 'lucide-react';
-import { CATEGORY_LABELS, DIFFICULTY_LABELS, SCORE_UNIT_LABELS } from '../data/i18n';
+import { CATEGORY_LABELS, DIFFICULTY_LABELS, SCORE_UNIT_LABELS, TRANSLATIONS } from '../data/i18n';
 import type { GameDefinition, Language, PerGameStat } from '../types';
 import { GameThumbnail } from './GameThumbnail';
 
@@ -69,6 +69,14 @@ export const GameCard: React.FC<GameCardProps> = ({
             <span>{CATEGORY_LABELS[game.category][language]}</span>
             <span aria-hidden="true">·</span>
             <span>{DIFFICULTY_LABELS[game.difficulty][language]}</span>
+            {game.status === 'new' && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="text-[#4ADE80] font-medium">
+                  {TRANSLATIONS[language].library.newLabel}
+                </span>
+              </>
+            )}
             {bestLabel && (
               <>
                 <span aria-hidden="true">·</span>

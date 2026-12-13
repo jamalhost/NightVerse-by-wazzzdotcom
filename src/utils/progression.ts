@@ -4,10 +4,12 @@ import type {
   GameCategory,
   GameDefinition,
   GameResult,
+  LocalizedText,
   PlayerProgress,
+  PlayStreakState,
 } from '../types';
 
-export const SAVE_SCHEMA_VERSION = 1;
+export const SAVE_SCHEMA_VERSION = 2;
 
 export function xpForLevel(level: number): number {
   if (level <= 1) return 0;
@@ -22,6 +24,14 @@ export function calculateLevelFromXp(xp: number): number {
     level++;
   }
   return level;
+}
+
+export function getNightRank(level: number): LocalizedText {
+  if (level >= 10) return { id: 'Legenda Kosmos', en: 'Cosmos Legend' };
+  if (level >= 7) return { id: 'Penjaga Astral', en: 'Astral Keeper' };
+  if (level >= 5) return { id: 'Penjelajah Bulan', en: 'Moon Walker' };
+  if (level >= 3) return { id: 'Burung Hantu Malam', en: 'Night Owl' };
+  return { id: 'Pengamat Bintang', en: 'Stargazer' };
 }
 
 export function getLevelProgress(xp: number): {
@@ -52,6 +62,49 @@ export function getLocalDateKey(date: Date = new Date()): string {
   const m = String(date.getMonth() + 1).padStart(2, '0');
   const d = String(date.getDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
+}
+
+export function getPreviousDateKey(dateKey: string): string {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const dt = new Date(y, (m || 1) - 1, d || 1);
+  dt.setDate(dt.getDate() - 1);
+  return getLocalDateKey(dt);
+}
+
+export function updatePlayStreak(
+  prevStreak: PlayStreakState | undefined,
+  dateKey: string
+): { nextStreak: PlayStreakState; streakBonusXp: number } {
+  const prev = prevStreak ?? { currentDays: 0, longestDays: 0, lastPlayDateKey: '' };
+  if (prev.lastPlayDateKey === dateKey) {
+    const current = Math.max(1, prev.currentDays);
+    return {
+      nextStreak: {
+        currentDays: current,
+        longestDays: Math.max(prev.longestDays, current),
+        lastPlayDateKey: dateKey,
+      },
+      streakBonusXp: 0,
+    };
+  }
+
+  // Protect against clock backdating: ignore days earlier than lastPlayDateKey
+  if (prev.lastPlayDateKey && dateKey < prev.lastPlayDateKey) {
+    return { nextStreak: prev, streakBonusXp: 0 };
+  }
+
+  const yesterday = getPreviousDateKey(dateKey);
+  const nextDays = prev.lastPlayDateKey === yesterday ? prev.currentDays + 1 : 1;
+  const bonus = nextDays > 1 ? Math.min(50, nextDays * 10) : 0;
+
+  return {
+    nextStreak: {
+      currentDays: nextDays,
+      longestDays: Math.max(prev.longestDays, nextDays),
+      lastPlayDateKey: dateKey,
+    },
+    streakBonusXp: bonus,
+  };
 }
 
 export function hashDateKey(dateKey: string): number {
@@ -144,6 +197,54 @@ export const DAILY_CHALLENGE_POOL: Array<Omit<DailyChallenge, 'dateKey'>> = [
     targetScore: 1,
     xpReward: 65,
   },
+  {
+    id: 'dc-star-dodge-120',
+    gameId: 'star-dodge',
+    title: { id: 'Pilot Orbit', en: 'Orbit Pilot' },
+    description: { id: 'Capai minimal 120 poin di Meteor Dodge.', en: 'Score at least 120 points in Meteor Dodge.' },
+    targetScore: 120,
+    xpReward: 80,
+  },
+  {
+    id: 'dc-minesweeper-win',
+    gameId: 'minesweeper',
+    title: { id: 'Penjinak Ranjau', en: 'Mine Sweeper' },
+    description: { id: 'Selesaikan satu papan di Night Minesweeper.', en: 'Clear a board in Night Minesweeper.' },
+    targetScore: 1,
+    xpReward: 85,
+  },
+  {
+    id: 'dc-lights-out-1',
+    gameId: 'lights-out',
+    title: { id: 'Pengendali Cahaya', en: 'Light Keeper' },
+    description: { id: 'Padamkan satu papan di Moonlight Switch.', en: 'Solve a board in Moonlight Switch.' },
+    targetScore: 1,
+    xpReward: 75,
+  },
+  {
+    id: 'dc-dungeon-clear',
+    gameId: 'dungeon-hop',
+    title: { id: 'Pelarian Bayangan', en: 'Shadow Escape' },
+    description: { id: 'Taklukkan minimal 1 lantai di Shadow Ruins.', en: 'Clear at least 1 floor in Shadow Ruins.' },
+    targetScore: 1,
+    xpReward: 85,
+  },
+  {
+    id: 'dc-trivia-120',
+    gameId: 'midnight-trivia',
+    title: { id: 'Pencari Ilmu', en: 'Midnight Quizzer' },
+    description: { id: 'Raih minimal 120 poin di Midnight Trivia.', en: 'Score at least 120 points in Midnight Trivia.' },
+    targetScore: 120,
+    xpReward: 70,
+  },
+  {
+    id: 'dc-color-match-100',
+    gameId: 'color-match',
+    title: { id: 'Fokus Warna', en: 'Chroma Focus' },
+    description: { id: 'Raih minimal 100 poin di Chroma Pulse.', en: 'Score at least 100 points in Chroma Pulse.' },
+    targetScore: 100,
+    xpReward: 70,
+  },
 ];
 
 export function getDailyChallengeForDate(dateKey: string): DailyChallenge {
@@ -203,6 +304,11 @@ export function createInitialProgress(): PlayerProgress {
       lastClaimedAt: 0,
       maxDateSeen: getLocalDateKey(),
     },
+    streak: {
+      currentDays: 0,
+      longestDays: 0,
+      lastPlayDateKey: '',
+    },
   };
 }
 
@@ -246,6 +352,9 @@ export function evaluateAchievements(
         break;
       case 'level_reached':
         met = progress.level >= ach.targetValue;
+        break;
+      case 'streak_days':
+        met = (progress.streak?.longestDays ?? 0) >= ach.targetValue;
         break;
     }
 
@@ -301,8 +410,10 @@ export function applyGameResultToProgress(
     }
   }
 
+  const { nextStreak, streakBonusXp } = updatePlayStreak(prev.streak, dateKey);
+
   const basePlayXp = result.xpEarned ?? (result.won ? 35 : 15);
-  let totalXpEarned = basePlayXp + (isNewBest ? 15 : 0);
+  let totalXpEarned = basePlayXp + (isNewBest ? 15 : 0) + streakBonusXp;
 
   const daily = getDailyChallengeForDate(dateKey);
   let dailyCompletedNow = false;
@@ -327,6 +438,7 @@ export function applyGameResultToProgress(
 
   const intermediate: PlayerProgress = {
     ...prev,
+    schemaVersion: SAVE_SCHEMA_VERSION,
     xp: prev.xp + totalXpEarned,
     level: calculateLevelFromXp(prev.xp + totalXpEarned),
     totalGamesPlayed: prev.totalGamesPlayed + 1,
@@ -345,6 +457,7 @@ export function applyGameResultToProgress(
       lastClaimedAt: nextLastClaimedAt,
       maxDateSeen,
     },
+    streak: nextStreak,
   };
 
   const newlyUnlocked = evaluateAchievements(intermediate, achievements, gamesMap);

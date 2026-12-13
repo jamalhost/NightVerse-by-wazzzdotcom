@@ -13,7 +13,7 @@ interface GamesLibraryPageProps {
   onToggleFavorite: (gameId: string) => void;
 }
 
-type SortKey = 'featured' | 'name' | 'best' | 'quickest';
+type SortKey = 'featured' | 'newest' | 'name' | 'best' | 'quickest';
 
 const ALL_CATEGORIES: Array<GameCategory | 'ALL'> = [
   'ALL',
@@ -37,6 +37,7 @@ export const GamesLibraryPage: React.FC<GamesLibraryPageProps> = ({
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<GameCategory | 'ALL'>(initialCategory);
   const [sortBy, setSortBy] = useState<SortKey>('featured');
+  const [newOnly, setNewOnly] = useState(false);
 
   const t = TRANSLATIONS[language].library;
 
@@ -44,6 +45,7 @@ export const GamesLibraryPage: React.FC<GamesLibraryPageProps> = ({
     const q = search.trim().toLowerCase();
     const list = GAMES_CATALOG.filter((game) => {
       if (selectedCategory !== 'ALL' && game.category !== selectedCategory) return false;
+      if (newOnly && game.status !== 'new') return false;
       if (!q) return true;
       return (
         game.title[language].toLowerCase().includes(q) ||
@@ -53,6 +55,10 @@ export const GamesLibraryPage: React.FC<GamesLibraryPageProps> = ({
     });
 
     return [...list].sort((a, b) => {
+      if (sortBy === 'newest') {
+        const rank = { new: 0, featured: 1, available: 2 };
+        return rank[a.status] - rank[b.status];
+      }
       if (sortBy === 'name') {
         return a.title[language].localeCompare(b.title[language]);
       }
@@ -67,7 +73,7 @@ export const GamesLibraryPage: React.FC<GamesLibraryPageProps> = ({
       const rank = { featured: 0, new: 1, available: 2 };
       return rank[a.status] - rank[b.status];
     });
-  }, [search, selectedCategory, sortBy, language, progress.perGameStats]);
+  }, [search, selectedCategory, sortBy, newOnly, language, progress.perGameStats]);
 
   return (
     <div className="space-y-6">
@@ -108,7 +114,19 @@ export const GamesLibraryPage: React.FC<GamesLibraryPageProps> = ({
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            aria-pressed={newOnly}
+            onClick={() => setNewOnly((v) => !v)}
+            className={`min-h-[44px] px-3.5 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap ${
+              newOnly
+                ? 'bg-[#4ADE80]/20 border-[#4ADE80] text-[#4ADE80]'
+                : 'bg-[#111827] border-white/10 text-[#8996A8] hover:text-[#F5F7FB]'
+            }`}
+          >
+            {t.newOnly}
+          </button>
           <label htmlFor="sort-games-select" className="text-xs text-[#8996A8] whitespace-nowrap">
             {t.sortLabel}
           </label>
@@ -119,6 +137,7 @@ export const GamesLibraryPage: React.FC<GamesLibraryPageProps> = ({
             className="min-h-[44px] rounded-xl bg-[#111827] border border-white/10 px-3 text-sm text-[#F5F7FB] focus:outline-none focus:border-[#6EB4FF]"
           >
             <option value="featured">{t.sortFeatured}</option>
+            <option value="newest">{t.sortNewest}</option>
             <option value="name">{t.sortName}</option>
             <option value="best">{t.sortBest}</option>
             <option value="quickest">{t.sortQuickest}</option>
@@ -163,6 +182,7 @@ export const GamesLibraryPage: React.FC<GamesLibraryPageProps> = ({
             onClick={() => {
               setSearch('');
               setSelectedCategory('ALL');
+              setNewOnly(false);
             }}
             className="min-h-[40px] px-4 rounded-xl bg-[#172338] text-[#6EB4FF] text-xs font-semibold hover:bg-[#1E2E4A]"
           >

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { CalendarCheck, ChevronRight, Clock, Play, Sparkles } from 'lucide-react';
+import { CalendarCheck, ChevronRight, Clock, Flame, Play, Sparkles } from 'lucide-react';
 import { CATEGORY_LABELS, TRANSLATIONS, tGreeting } from '../data/i18n';
 import { GAMES_CATALOG, GAMES_MAP } from '../data/games';
 import type {
@@ -10,7 +10,12 @@ import type {
   PlayerProgress,
   PlayerSettings,
 } from '../types';
-import { getDailyChallengeForDate, getLevelProgress, getLocalDateKey } from '../utils/progression';
+import {
+  getDailyChallengeForDate,
+  getLevelProgress,
+  getLocalDateKey,
+  getNightRank,
+} from '../utils/progression';
 import { GameCard } from '../components/GameCard';
 import { AvatarArt } from '../components/AvatarArt';
 
@@ -47,6 +52,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [now, setNow] = useState(() => new Date());
   const [quickCat, setQuickCat] = useState<GameCategory | 'ALL'>(settings.quickPlayCategory);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const [showUpdates, setShowUpdates] = useState(false);
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 15_000);
@@ -55,6 +61,8 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const t = TRANSLATIONS[language];
   const levelInfo = getLevelProgress(progress.xp);
+  const nightRank = getNightRank(levelInfo.level)[language];
+  const streakDays = progress.streak?.currentDays ?? 0;
   const dateKey = getLocalDateKey(now);
   const daily = getDailyChallengeForDate(dateKey);
   const dailyCompleted = progress.dailyChallenge.completedDates.includes(dateKey);
@@ -102,12 +110,21 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <AvatarArt avatarId={profile.avatarId} className="w-11 h-11" />
               </button>
               <div>
-                <div className="flex items-center gap-2 text-xs text-[#8996A8] tabular-nums">
-                  <Clock className="w-3.5 h-3.5 text-[#6EB4FF]" />
-                  <span className="font-mono-num">{formattedTime}</span>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#8996A8] tabular-nums">
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5 text-[#6EB4FF]" />
+                    <span className="font-mono-num">{formattedTime}</span>
+                  </span>
                   <span aria-hidden="true">·</span>
                   <span>
-                    {t.home.levelLabel} {levelInfo.level}
+                    {t.home.levelLabel} {levelInfo.level} ({nightRank})
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span className="inline-flex items-center gap-1 text-[#4ADE80]">
+                    <Flame className="w-3.5 h-3.5" />
+                    <span className="font-mono-num">
+                      {t.home.streakLabel} {streakDays} {t.home.daysUnit}
+                    </span>
                   </span>
                 </div>
                 <h1 className="text-xl md:text-3xl font-bold text-[#F5F7FB] text-balance">
@@ -213,6 +230,62 @@ export const HomePage: React.FC<HomePageProps> = ({
           {t.home.dailyPlay}
         </button>
       </section>
+
+      {/* Update Highlight / Release Notes Banner */}
+      <section className="rounded-2xl bg-[#111827] border border-[#6EB4FF]/20 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="space-y-0.5 min-w-0">
+          <p className="text-sm font-semibold text-[#F5F7FB]">{t.home.updatesTitle}</p>
+          <p className="text-xs text-[#8996A8] leading-relaxed">{t.home.updatesSummary}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowUpdates(true)}
+          className="min-h-[40px] px-4 rounded-xl bg-[#172338] border border-white/10 text-xs font-semibold text-[#6EB4FF] hover:bg-[#1E2E4A] transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
+        >
+          {t.home.updatesBtn}
+        </button>
+      </section>
+
+      {showUpdates && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="updates-dialog-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+        >
+          <div className="w-full max-w-lg rounded-2xl bg-[#111827] border border-white/10 p-6 space-y-4">
+            <h3 id="updates-dialog-title" className="text-lg font-bold text-[#F5F7FB]">
+              {t.home.updatesTitle}
+            </h3>
+            <ul className="space-y-2.5 text-sm text-[#8996A8] leading-relaxed">
+              {t.home.updatesItems.map((item, idx) => (
+                <li key={idx} className="rounded-xl bg-[#172338] px-3.5 py-2.5 text-[#F5F7FB]/90">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowUpdates(false);
+                  onNavigate({ page: 'games', category: 'ALL' });
+                }}
+                className="flex-1 min-h-[44px] rounded-xl bg-[#6EB4FF] text-[#080D18] text-sm font-bold hover:bg-[#8AC3FF] transition-colors"
+              >
+                {language === 'id' ? 'Jelajahi Game Baru' : 'Explore New Games'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowUpdates(false)}
+                className="min-h-[44px] px-5 rounded-xl bg-[#172338] text-[#F5F7FB] text-sm font-medium hover:bg-[#1E2E4A] transition-colors"
+              >
+                {t.home.updatesClose}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Popular Categories */}
       <section className="space-y-3">

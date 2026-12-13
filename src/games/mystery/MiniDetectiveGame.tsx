@@ -219,6 +219,66 @@ const CASES: MysteryCase[] = [
       en: 'Your theory didn’t match the kerosene glove evidence in skiff #2.',
     },
   },
+  {
+    id: 'stopped-clocktower',
+    title: { id: 'Kasus 4: Menara Jam yang Berhenti', en: 'Case 4: The Stopped Clocktower' },
+    summary: {
+      id: 'Lonceng menara kota berhenti berdentang tepat pukul 01:00 saat roda gigi utama dilepas secara diam-diam.',
+      en: 'The town clocktower fell silent at 01:00 after its main brass gear was quietly removed.',
+    },
+    evidences: [
+      {
+        id: 'ev1',
+        name: { id: 'Serpihan Kunyit Emas', en: 'Brass Shavings & Grease' },
+        detail: {
+          id: 'Pelumas jam khusus berwarna amber menempel pada kunci inggris nomor 14 di kotak alat teknisi.',
+          en: 'Amber clock oil coats a #14 wrench inside the maintenance toolbox.',
+        },
+      },
+      {
+        id: 'ev2',
+        name: { id: 'Memo Keluhan Suara', en: 'Noise Complaint Memo' },
+        detail: {
+          id: 'Seseorang menandatangani petisi menuntut dentang jam malam dimatikan karena mengganggu hotel seberang.',
+          en: 'Someone filed a signed memo demanding the midnight chime be silenced for the hotel across the street.',
+        },
+      },
+    ],
+    suspects: [
+      {
+        id: 'nadia',
+        name: 'Nadia',
+        role: { id: 'Teknisi Jam Kota', en: 'Clock Technician' },
+        statement: {
+          id: '"Saya hanya memeriksa menara saat siang; kunci inggris #14 saya dipinjam orang malam ini."',
+          en: '"I only service the tower by daylight; someone borrowed my #14 wrench tonight."',
+        },
+      },
+      {
+        id: 'hendra',
+        name: 'Hendra',
+        role: { id: 'Manajer Hotel Seberang', en: 'Hotel Manager' },
+        statement: {
+          id: '"Dentang jam itu mengganggu tamu VIP, tapi saya tidak punya akses ke kotak alat teknisi."',
+          en: '"The chimes annoyed our VIP guests, yet I never touched any technician tools."',
+        },
+      },
+    ],
+    culpritId: 'hendra',
+    motiveOptions: [
+      { id: 'quiet-vip', text: { id: 'Membungkam dentang menara demi kenyamanan tamu hotel seberang', en: 'Silencing the midnight chimes for hotel VIP guests' } },
+      { id: 'scrap', text: { id: 'Menjual roda gigi tua sebagai besi rongsok', en: 'Selling old gears for scrap value' } },
+    ],
+    correctMotiveId: 'quiet-vip',
+    epilogueGood: {
+      id: 'Tepat sekali! Memo keluhan dan akses diam-diam Hendra ke kotak alat membongkar aksinya menghentikan menara jam.',
+      en: 'Exact deduction! The noise complaint memo and stolen wrench linked Hendra directly to the silent clocktower.',
+    },
+    epiloguePartial: {
+      id: 'Motif dan bukti keluhan suara hotel masih belum selaras dengan tuduhanmu.',
+      en: 'Your accusation missed the clear motive in the hotel noise memo.',
+    },
+  },
 ];
 
 export const MiniDetectiveGame: React.FC<GameComponentProps> = ({

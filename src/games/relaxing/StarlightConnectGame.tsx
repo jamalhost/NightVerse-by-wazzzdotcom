@@ -45,21 +45,73 @@ const CONSTELLATIONS: Constellation[] = [
       { x: 155, y: 50 },
     ],
   },
+  {
+    id: 'orion',
+    name: { id: 'Orion Tengah Malam', en: 'Midnight Orion' },
+    points: [
+      { x: 80, y: 50 },
+      { x: 215, y: 55 },
+      { x: 175, y: 125 },
+      { x: 145, y: 130 },
+      { x: 115, y: 135 },
+      { x: 85, y: 210 },
+      { x: 225, y: 205 },
+    ],
+  },
+  {
+    id: 'dragon',
+    name: { id: 'Naga Langit', en: 'Sky Dragon' },
+    points: [
+      { x: 55, y: 195 },
+      { x: 95, y: 140 },
+      { x: 75, y: 80 },
+      { x: 145, y: 55 },
+      { x: 215, y: 85 },
+      { x: 185, y: 150 },
+      { x: 255, y: 190 },
+    ],
+  },
+  {
+    id: 'cassiopeia',
+    name: { id: 'Cassiopeia', en: 'Cassiopeia' },
+    points: [
+      { x: 45, y: 95 },
+      { x: 98, y: 170 },
+      { x: 155, y: 105 },
+      { x: 212, y: 175 },
+      { x: 265, y: 80 },
+    ],
+  },
 ];
 
-const CHIME_SCALE = [1, 1.125, 1.25, 1.5, 1.667, 2];
+const CHIME_SCALE = [1, 1.125, 1.25, 1.5, 1.667, 2, 2.25];
 
 export const StarlightConnectGame: React.FC<GameComponentProps> = ({
   language,
   isPaused,
+  savedState,
+  onSaveState,
   onScoreChange,
   onGameOver,
 }) => {
+  const initialUnlocked =
+    typeof (savedState as { maxIdx?: number })?.maxIdx === 'number'
+      ? Math.max(0, Math.min(CONSTELLATIONS.length - 1, (savedState as { maxIdx: number }).maxIdx))
+      : 0;
+
+  const [maxUnlockedIdx, setMaxUnlockedIdx] = useState(initialUnlocked);
   const [patternIdx, setPatternIdx] = useState(0);
   const [connectedCount, setConnectedCount] = useState(1);
   const [starsEarned, setStarsEarned] = useState(0);
 
   const pattern = CONSTELLATIONS[patternIdx];
+
+  const selectPattern = (idx: number) => {
+    if (idx > maxUnlockedIdx) return;
+    audioEngine.play('tap');
+    setPatternIdx(idx);
+    setConnectedCount(1);
+  };
 
   const handleStarTap = (idx: number) => {
     if (isPaused) return;
@@ -75,6 +127,12 @@ export const StarlightConnectGame: React.FC<GameComponentProps> = ({
     onScoreChange(nextStars);
 
     if (nextCount >= pattern.points.length) {
+      const unlockedNext = Math.min(CONSTELLATIONS.length - 1, Math.max(maxUnlockedIdx, patternIdx + 1));
+      if (unlockedNext > maxUnlockedIdx) {
+        setMaxUnlockedIdx(unlockedNext);
+        onSaveState?.({ maxIdx: unlockedNext });
+      }
+
       setTimeout(() => {
         if (patternIdx >= CONSTELLATIONS.length - 1) {
           onGameOver({ score: nextStars, won: true });
@@ -87,12 +145,36 @@ export const StarlightConnectGame: React.FC<GameComponentProps> = ({
   };
 
   return (
-    <div className="w-full max-w-md flex flex-col items-center gap-4">
-      <div className="w-full flex items-center justify-between text-xs text-[#8996A8]">
+    <div className="w-full max-w-md flex flex-col items-center gap-3.5">
+      <div className="w-full flex items-center justify-between gap-2 text-xs text-[#8996A8]">
         <span className="font-medium text-[#A78BFA]">{pattern.name[language]}</span>
         <span className="font-mono-num">
           {patternIdx + 1} / {CONSTELLATIONS.length} · {starsEarned} ★
         </span>
+      </div>
+
+      {/* Level picker */}
+      <div className="w-full flex gap-1.5 overflow-x-auto pb-1">
+        {CONSTELLATIONS.map((c, idx) => {
+          const locked = idx > maxUnlockedIdx;
+          return (
+            <button
+              key={c.id}
+              type="button"
+              disabled={locked}
+              onClick={() => selectPattern(idx)}
+              className={`min-h-[32px] px-2.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                patternIdx === idx
+                  ? 'bg-[#A78BFA] text-[#080D18]'
+                  : locked
+                    ? 'bg-[#111827] text-[#8996A8]/40 cursor-not-allowed'
+                    : 'bg-[#172338] text-[#8996A8] hover:text-[#F5F7FB]'
+              }`}
+            >
+              L{idx + 1}
+            </button>
+          );
+        })}
       </div>
 
       <div className="w-full aspect-square rounded-3xl bg-[#091020] border border-white/10 p-3">

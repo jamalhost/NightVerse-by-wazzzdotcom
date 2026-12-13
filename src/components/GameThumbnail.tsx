@@ -174,6 +174,120 @@ const GameSvgArtwork: React.FC<{ game: GameDefinition }> = ({ game }) => {
           ))}
         </svg>
       );
+    case 'star-dodge':
+      return (
+        <svg viewBox="0 0 320 200" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="200" fill="#091020" />
+          <line x1="92" y1="20" x2="92" y2="180" stroke="#6EB4FF" strokeOpacity="0.18" strokeDasharray="6 6" />
+          <circle cx="92" cy="64" r="14" fill="#FB7185" fillOpacity="0.85" />
+          <circle cx="228" cy="96" r="18" fill="#A78BFA" fillOpacity="0.78" />
+          <polygon points="160,44 168,58 184,60 172,71 175,86 160,78 145,86 148,71 136,60 152,58" fill="#4ADE80" fillOpacity="0.85" />
+          <polygon points="160,128 180,168 160,158 140,168" fill="#6EB4FF" />
+        </svg>
+      );
+    case 'minesweeper':
+      return (
+        <svg viewBox="0 0 320 200" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="200" fill="#0B1324" />
+          {[0, 1, 2, 3].map((r) =>
+            [0, 1, 2, 3].map((c) => {
+              const x = 92 + c * 35;
+              const y = 32 + r * 35;
+              const revealed = (r === 1 && c === 1) || (r === 1 && c === 2) || (r === 2 && c === 1);
+              return (
+                <rect
+                  key={`${r}-${c}`}
+                  x={x}
+                  y={y}
+                  width="31"
+                  height="31"
+                  rx="6"
+                  fill={revealed ? '#111827' : '#1E2E4A'}
+                  stroke="#6EB4FF"
+                  strokeOpacity={revealed ? 0.25 : 0.45}
+                />
+              );
+            })
+          )}
+          <text x="142" y="88" textAnchor="middle" fill="#6EB4FF" fontSize="15" fontWeight="700">1</text>
+          <text x="177" y="88" textAnchor="middle" fill="#4ADE80" fontSize="15" fontWeight="700">2</text>
+          <path d="M174 106v18m0-18l14 5-14 5" stroke="#FB7185" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        </svg>
+      );
+    case 'lights-out':
+      return (
+        <svg viewBox="0 0 320 200" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="200" fill="#0D1426" />
+          {[0, 1, 2].map((r) =>
+            [0, 1, 2].map((c) => {
+              const lit = (r === 1 && c === 1) || (r === 0 && c === 1) || (r === 1 && c === 0) || (r === 1 && c === 2) || (r === 2 && c === 1);
+              return (
+                <rect
+                  key={`${r}-${c}`}
+                  x={102 + c * 40}
+                  y={42 + r * 40}
+                  width="34"
+                  height="34"
+                  rx="8"
+                  fill={lit ? '#A78BFA' : '#172338'}
+                  fillOpacity={lit ? 0.85 : 1}
+                  stroke={lit ? '#F5F7FB' : '#6EB4FF'}
+                  strokeOpacity={lit ? 0.6 : 0.2}
+                />
+              );
+            })
+          )}
+        </svg>
+      );
+    case 'dungeon-hop':
+      return (
+        <svg viewBox="0 0 320 200" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="200" fill="#0B1322" />
+          <rect x="74" y="34" width="172" height="132" rx="12" fill="#111827" stroke="#4ADE80" strokeOpacity="0.28" />
+          <rect x="92" y="54" width="28" height="28" rx="6" fill="#1E2E4A" />
+          <rect x="196" y="114" width="28" height="28" rx="6" fill="#4ADE80" fillOpacity="0.28" stroke="#4ADE80" />
+          <circle cx="110" cy="128" r="11" fill="#6EB4FF" />
+          <circle cx="164" cy="70" r="10" fill="#FB7185" />
+          <circle cx="208" cy="70" r="7" fill="#FACC15" />
+        </svg>
+      );
+    case 'zen-mandala':
+      return (
+        <svg viewBox="0 0 320 200" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="200" fill="#0A1120" />
+          <circle cx="160" cy="100" r="56" stroke="#A78BFA" strokeOpacity="0.28" strokeWidth="2" fill="none" />
+          <circle cx="160" cy="100" r="22" fill="#A78BFA" fillOpacity="0.25" stroke="#A78BFA" />
+          {[0, 1, 2, 3, 4, 5].map((i) => {
+            const rad = ((i * 60 - 90) * Math.PI) / 180;
+            const cx = 160 + Math.cos(rad) * 56;
+            const cy = 100 + Math.sin(rad) * 56;
+            return <circle key={i} cx={cx} cy={cy} r="13" fill={i % 2 === 0 ? '#6EB4FF' : '#A78BFA'} fillOpacity="0.85" />;
+          })}
+        </svg>
+      );
+    case 'midnight-trivia':
+      return (
+        <svg viewBox="0 0 320 200" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="200" fill="#0E1428" />
+          <rect x="64" y="38" width="192" height="46" rx="12" fill="#172338" stroke="#A78BFA" strokeOpacity="0.45" />
+          <rect x="64" y="96" width="90" height="30" rx="8" fill="#4ADE80" fillOpacity="0.24" stroke="#4ADE80" />
+          <rect x="166" y="96" width="90" height="30" rx="8" fill="#172338" stroke="#6EB4FF" strokeOpacity="0.3" />
+          <rect x="64" y="134" width="90" height="30" rx="8" fill="#172338" stroke="#6EB4FF" strokeOpacity="0.3" />
+          <rect x="166" y="134" width="90" height="30" rx="8" fill="#172338" stroke="#6EB4FF" strokeOpacity="0.3" />
+          <text x="160" y="67" textAnchor="middle" fill="#F5F7FB" fontSize="18" fontWeight="700">? ? ?</text>
+        </svg>
+      );
+    case 'color-match':
+      return (
+        <svg viewBox="0 0 320 200" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="200" fill="#0B1324" />
+          <circle cx="116" cy="76" r="26" fill="#6EB4FF" fillOpacity="0.85" />
+          <circle cx="204" cy="76" r="26" fill="#A78BFA" fillOpacity="0.85" />
+          <circle cx="116" cy="134" r="26" fill="#4ADE80" fillOpacity="0.85" />
+          <circle cx="204" cy="134" r="26" fill="#FB7185" fillOpacity="0.85" />
+          <text x="160" y="112" textAnchor="middle" fill="#F5F7FB" fontSize="20" fontWeight="800">CHROMA</text>
+        </svg>
+      );
     default:
       return (
         <svg viewBox="0 0 320 200" className="w-full h-full" aria-hidden="true">

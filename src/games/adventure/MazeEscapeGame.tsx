@@ -4,18 +4,38 @@ import { audioEngine } from '../../services/audio';
 import type { GameComponentProps } from '../../types';
 import { generateMaze, type MazeData } from './mazeLogic';
 
+const MAZE_SIZES = [7, 9, 11, 13, 15, 17];
+
 export const MazeEscapeGame: React.FC<GameComponentProps> = ({
   language,
   isPaused,
+  savedState,
+  onSaveState,
   onScoreChange,
   onGameOver,
 }) => {
+  const initialUnlocked =
+    typeof (savedState as { maxStage?: number })?.maxStage === 'number'
+      ? Math.max(1, Math.min(MAZE_SIZES.length, (savedState as { maxStage: number }).maxStage))
+      : 1;
+
+  const [maxUnlocked, setMaxUnlocked] = useState(initialUnlocked);
   const [stage, setStage] = useState(1);
-  const [maze, setMaze] = useState<MazeData>(() => generateMaze(9, 9));
+  const [maze, setMaze] = useState<MazeData>(() => generateMaze(MAZE_SIZES[0], MAZE_SIZES[0]));
   const [player, setPlayer] = useState({ r: 0, c: 0 });
   const [collected, setCollected] = useState<string[]>([]);
   const [score, setScore] = useState(0);
   const touchRef = useRef<{ x: number; y: number } | null>(null);
+
+  const selectStage = (nextStage: number) => {
+    if (nextStage > maxUnlocked) return;
+    audioEngine.play('tap');
+    const dim = MAZE_SIZES[nextStage - 1];
+    setStage(nextStage);
+    setMaze(generateMaze(dim, dim));
+    setPlayer({ r: 0, c: 0 });
+    setCollected([]);
+  };
 
   const movePlayer = useCallback(
     (dr: number, dc: number) => {
@@ -48,16 +68,23 @@ export const MazeEscapeGame: React.FC<GameComponentProps> = ({
       }
 
       if (nr === maze.exit.r && nc === maze.exit.c) {
-        const stageBonus = 60 + stage * 20;
+        const stageBonus = 50 + stage * 25;
         const total = nextScore + stageBonus;
         setScore(total);
         onScoreChange(total);
         audioEngine.play('score');
-        if (stage >= 3) {
+
+        const nextUnlocked = Math.min(MAZE_SIZES.length, Math.max(maxUnlocked, stage + 1));
+        if (nextUnlocked > maxUnlocked) {
+          setMaxUnlocked(nextUnlocked);
+          onSaveState?.({ maxStage: nextUnlocked });
+        }
+
+        if (stage >= MAZE_SIZES.length) {
           onGameOver({ score: total, won: true });
         } else {
           const nextStage = stage + 1;
-          const dim = nextStage === 2 ? 11 : 13;
+          const dim = MAZE_SIZES[nextStage - 1];
           setStage(nextStage);
           setMaze(generateMaze(dim, dim));
           setPlayer({ r: 0, c: 0 });
@@ -65,7 +92,7 @@ export const MazeEscapeGame: React.FC<GameComponentProps> = ({
         }
       }
     },
-    [isPaused, maze, player, score, collected, stage, onScoreChange, onGameOver]
+    [isPaused, maze, player, score, collected, stage, maxUnlocked, onSaveState, onScoreChange, onGameOver]
   );
 
   useEffect(() => {
@@ -89,12 +116,32 @@ export const MazeEscapeGame: React.FC<GameComponentProps> = ({
   }, [movePlayer]);
 
   return (
-    <div className="w-full max-w-md flex flex-col items-center gap-4">
-      <div className="w-full flex items-center justify-between text-xs text-[#8996A8] font-mono-num">
-        <span>
-          {language === 'id' ? 'Labirin' : 'Stage'} {stage} / 3
-        </span>
-        <span className="text-[#6EB4FF]">{score} pts</span>
+    <div className="w-full max-w-md flex flex-col items-center gap-3.5">
+      <div className="w-full flex items-center justify-between gap-2 text-xs text-[#8996A8] font-mono-num">
+        <div className="flex items-center gap-1 flex-wrap">
+          {MAZE_SIZES.map((dim, idx) => {
+            const st = idx + 1;
+            const locked = st > maxUnlocked;
+            return (
+              <button
+                key={st}
+                type="button"
+                disabled={locked}
+                onClick={() => selectStage(st)}
+                className={`min-h-[30px] px-2 rounded-lg text-[11px] font-semibold transition-colors ${
+                  stage === st
+                    ? 'bg-[#6EB4FF] text-[#080D18]'
+                    : locked
+                      ? 'bg-[#111827] text-[#8996A8]/40 cursor-not-allowed'
+                      : 'bg-[#172338] text-[#8996A8] hover:text-[#F5F7FB]'
+                }`}
+              >
+                L{st} ({dim}×{dim})
+              </button>
+            );
+          })}
+        </div>
+        <span className="text-[#6EB4FF] shrink-0">{score} pts</span>
       </div>
 
       <div
@@ -204,6 +251,9 @@ export const MazeEscapeGame: React.FC<GameComponentProps> = ({
           <ArrowRight className="w-5 h-5" />
         </button>
       </div>
+      <p className="text-[11px] text-[#8996A8]">
+        {language === 'id' ? `Tahap ${stage} dari ${MAZE_SIZES.length}` : `Stage ${stage} of ${MAZE_SIZES.length}`}
+      </p>
     </div>
   );
 };

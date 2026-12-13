@@ -2,21 +2,36 @@ import React, { useEffect, useState } from 'react';
 import {
   Anchor,
   Compass,
+  Crown,
   Feather,
   Flame,
   KeyRound,
   Moon,
   Mountain,
   Music,
+  Shield,
   Sparkles,
   Sun,
 } from 'lucide-react';
 import { audioEngine } from '../../services/audio';
 import type { GameComponentProps } from '../../types';
 
-type Difficulty = 'easy' | 'medium' | 'hard';
+type Difficulty = 'lv1' | 'lv2' | 'lv3' | 'lv4';
 
-const ICONS = [Moon, Sparkles, Compass, Anchor, Feather, Flame, KeyRound, Music, Mountain, Sun];
+const ICONS = [
+  Moon,
+  Sparkles,
+  Compass,
+  Anchor,
+  Feather,
+  Flame,
+  KeyRound,
+  Music,
+  Mountain,
+  Sun,
+  Crown,
+  Shield,
+];
 
 interface CardItem {
   uid: number;
@@ -26,7 +41,7 @@ interface CardItem {
 }
 
 function createDeck(diff: Difficulty): CardItem[] {
-  const pairs = diff === 'easy' ? 6 : diff === 'medium' ? 8 : 10;
+  const pairs = diff === 'lv1' ? 6 : diff === 'lv2' ? 8 : diff === 'lv3' ? 10 : 12;
   const ids = Array.from({ length: pairs }, (_, i) => i);
   const doubled = [...ids, ...ids];
   for (let i = doubled.length - 1; i > 0; i--) {
@@ -47,8 +62,8 @@ export const MemoryMatchGame: React.FC<GameComponentProps> = ({
   onScoreChange,
   onGameOver,
 }) => {
-  const [difficulty, setDifficulty] = useState<Difficulty>('medium');
-  const [cards, setCards] = useState<CardItem[]>(() => createDeck('medium'));
+  const [difficulty, setDifficulty] = useState<Difficulty>('lv2');
+  const [cards, setCards] = useState<CardItem[]>(() => createDeck('lv2'));
   const [selected, setSelected] = useState<number[]>([]);
   const [moves, setMoves] = useState(0);
   const [seconds, setSeconds] = useState(0);
@@ -99,7 +114,7 @@ export const MemoryMatchGame: React.FC<GameComponentProps> = ({
         onScoreChange(liveScore);
 
         if (matchedDeck.every((c) => c.matched)) {
-          const finalScore = Math.max(100, matchedPairs * 40 - nextMoves * 4 - seconds);
+          const finalScore = Math.max(100, matchedPairs * 45 - nextMoves * 4 - seconds);
           onScoreChange(finalScore);
           onGameOver({ score: finalScore, won: true });
         }
@@ -116,24 +131,25 @@ export const MemoryMatchGame: React.FC<GameComponentProps> = ({
     }
   };
 
-  const colsClass = difficulty === 'hard' ? 'grid-cols-5' : 'grid-cols-4';
+  const colsClass = difficulty === 'lv4' ? 'grid-cols-6' : difficulty === 'lv3' ? 'grid-cols-5' : 'grid-cols-4';
 
   return (
     <div className="w-full max-w-md flex flex-col items-center gap-4">
-      <div className="w-full flex items-center justify-between gap-2">
+      <div className="w-full flex items-center justify-between gap-2 flex-wrap">
         <div className="flex gap-1.5">
           {(
             [
-              { id: 'easy', label: language === 'id' ? 'Mudah 4x3' : 'Easy 4x3' },
-              { id: 'medium', label: language === 'id' ? 'Sedang 4x4' : 'Medium 4x4' },
-              { id: 'hard', label: language === 'id' ? 'Sulit 5x4' : 'Hard 5x4' },
+              { id: 'lv1', label: 'L1 · 4×3' },
+              { id: 'lv2', label: 'L2 · 4×4' },
+              { id: 'lv3', label: 'L3 · 5×4' },
+              { id: 'lv4', label: 'L4 · 6×4' },
             ] as const
           ).map((d) => (
             <button
               key={d.id}
               type="button"
               onClick={() => startDifficulty(d.id)}
-              className={`min-h-[36px] px-2.5 rounded-lg text-xs font-semibold transition-colors ${
+              className={`min-h-[34px] px-2.5 rounded-lg text-xs font-semibold transition-colors ${
                 difficulty === d.id
                   ? 'bg-[#6EB4FF] text-[#080D18]'
                   : 'bg-[#172338] text-[#8996A8] hover:text-[#F5F7FB]'
@@ -148,7 +164,7 @@ export const MemoryMatchGame: React.FC<GameComponentProps> = ({
         </div>
       </div>
 
-      <div className={`w-full grid ${colsClass} gap-2.5`}>
+      <div className={`w-full grid ${colsClass} gap-2`}>
         {cards.map((card, idx) => {
           const Icon = ICONS[card.pairId % ICONS.length];
           const revealed = card.flipped || card.matched;
@@ -166,7 +182,7 @@ export const MemoryMatchGame: React.FC<GameComponentProps> = ({
                     : 'bg-[#111827] border-white/10 text-[#8996A8] hover:border-[#6EB4FF]/40'
               }`}
             >
-              {revealed ? <Icon className="w-6 h-6" /> : <span className="text-sm font-bold">✦</span>}
+              {revealed ? <Icon className="w-5 h-5 sm:w-6 sm:h-6" /> : <span className="text-sm font-bold">✦</span>}
             </button>
           );
         })}

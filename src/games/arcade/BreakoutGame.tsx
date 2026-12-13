@@ -16,6 +16,7 @@ export const BreakoutGame: React.FC<GameComponentProps> = ({
   const callbacksRef = useRef({ onScoreChange, onGameOver });
   callbacksRef.current = { onScoreChange, onGameOver };
 
+  const [startWave, setStartWave] = useState(1);
   const [hud, setHud] = useState({ lives: 3, wave: 1, score: 0 });
   const steerRef = useRef<-1 | 0 | 1>(0);
 
@@ -34,7 +35,7 @@ export const BreakoutGame: React.FC<GameComponentProps> = ({
       private vy = -220;
       private score = 0;
       private lives = 3;
-      private wave = 1;
+      private wave = startWave;
       private ended = false;
       private targetX = W / 2;
       private cursors?: Phaser.Types.Input.Keyboard.CursorKeys;
@@ -48,7 +49,10 @@ export const BreakoutGame: React.FC<GameComponentProps> = ({
         this.paddle = this.add.rectangle(W / 2, H - 28, 92, 12, 0xf5f7fb);
         this.ball = this.add.circle(W / 2, H - 46, 7, 0x6eb4ff);
 
+        setHud({ lives: this.lives, wave: this.wave, score: 0 });
+        callbacksRef.current.onScoreChange(0);
         this.spawnBricks();
+        this.resetBall();
 
         this.cursors = this.input.keyboard?.createCursorKeys();
         this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
@@ -66,30 +70,43 @@ export const BreakoutGame: React.FC<GameComponentProps> = ({
         this.bricks = [];
         const colors = [0x6eb4ff, 0xa78bfa, 0x4ade80, 0x60a5fa];
         const cols = 7;
-        const rows = 4;
+        const rows = 5;
         const bw = 56;
         const bh = 18;
         const gap = 8;
         const startX = (W - (cols * bw + (cols - 1) * gap)) / 2 + bw / 2;
+        const formation = ((this.wave - 1) % 4) + 1;
 
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
+            let include = true;
+            if (formation === 1) include = r < 4;
+            else if (formation === 2) include = Math.abs(c - 3) + Math.abs(r - 2) <= 3;
+            else if (formation === 3) include = c !== 2 && c !== 4;
+            else if (formation === 4) include = !(r === 2 && c > 0 && c < 6);
+
+            if (!include) continue;
+            const armored = this.wave >= 2 && r === 0 && c % 2 === 0;
             const rect = this.add.rectangle(
               startX + c * (bw + gap),
-              48 + r * (bh + gap),
+              46 + r * (bh + gap),
               bw,
               bh,
-              colors[r % colors.length]
+              armored ? 0xa78bfa : colors[r % colors.length]
             );
-            this.bricks.push({ rect, hp: 1 });
+            if (armored) {
+              rect.setStrokeStyle(2, 0xf5f7fb, 0.7);
+            }
+            this.bricks.push({ rect, hp: armored ? 2 : 1 });
           }
         }
       }
 
       private resetBall() {
         this.ball.setPosition(this.paddle.x, H - 46);
-        this.vx = (Math.random() > 0.5 ? 1 : -1) * (175 + this.wave * 15);
-        this.vy = -(220 + this.wave * 15);
+        const bump = Math.min(80, (this.wave - 1) * 18);
+        this.vx = (Math.random() > 0.5 ? 1 : -1) * (175 + bump);
+        this.vy = -(220 + bump);
       }
 
       update(_time: number, rawDelta: number) {
@@ -150,12 +167,20 @@ export const BreakoutGame: React.FC<GameComponentProps> = ({
             Math.abs(this.ball.y - b.rect.y) <= 15
           ) {
             this.vy = -this.vy;
-            b.rect.destroy();
-            this.bricks.splice(i, 1);
-            this.score += 15;
+            b.hp -= 1;
+            if (b.hp <= 0) {
+              b.rect.destroy();
+              this.bricks.splice(i, 1);
+              this.score += 15;
+              audioEngine.play('score', 1.05);
+            } else {
+              b.rect.setFillStyle(0x6eb4ff);
+              b.rect.setStrokeStyle(0);
+              this.score += 10;
+              audioEngine.play('bounce', 1.2);
+            }
             setHud({ lives: this.lives, wave: this.wave, score: this.score });
             callbacksRef.current.onScoreChange(this.score);
-            audioEngine.play('score', 1.05);
             audioEngine.vibrate(12);
             break;
           }
@@ -204,14 +229,30 @@ export const BreakoutGame: React.FC<GameComponentProps> = ({
     return () => {
       game.destroy(true);
     };
-  }, []);
+  }, [startWave]);
 
   return (
-    <div className="w-full max-w-lg flex flex-col items-center gap-4">
-      <div className="w-full flex items-center justify-between text-xs text-[#8996A8] px-1 font-mono-num">
-        <span>
-          {language === 'id' ? 'Gelombang' : 'Wave'} {hud.wave}
-        </span>
+    <div className="w-full max-w-lg flex flex-col items-center gap-3.5">
+      <div className="w-full flex items-center justify-between gap-2 text-xs text-[#8996A8] px-1 font-mono-num">
+        <div className="flex items-center gap-1">
+          {[1, 2, 3, 4].map((lvl) => (
+            <button
+              key={lvl}
+              type="button"
+              onClick={() => {
+                audioEngine.play('tap');
+                setStartWave(lvl);
+              }}
+              className={`min-h-[30px] px-2 rounded-lg text-[11px] font-semibold transition-colors ${
+                hud.wave === lvl
+                  ? 'bg-[#6EB4FF] text-[#080D18]'
+                  : 'bg-[#172338] text-[#8996A8] hover:text-[#F5F7FB]'
+              }`}
+            >
+              L{lvl}
+            </button>
+          ))}
+        </div>
         <span className="text-[#6EB4FF]">{hud.score} pts</span>
         <span>
           {language === 'id' ? 'Nyawa' : 'Lives'}: {hud.lives}

@@ -124,6 +124,21 @@ export function migrateProgress(raw: unknown): PlayerProgress {
                 : base.dailyChallenge.maxDateSeen,
           }
         : base.dailyChallenge,
+    streak:
+      r.streak && typeof r.streak === 'object'
+        ? {
+            currentDays:
+              typeof r.streak.currentDays === 'number' && r.streak.currentDays >= 0
+                ? r.streak.currentDays
+                : 0,
+            longestDays:
+              typeof r.streak.longestDays === 'number' && r.streak.longestDays >= 0
+                ? r.streak.longestDays
+                : 0,
+            lastPlayDateKey:
+              typeof r.streak.lastPlayDateKey === 'string' ? r.streak.lastPlayDateKey : '',
+          }
+        : base.streak,
   };
 }
 

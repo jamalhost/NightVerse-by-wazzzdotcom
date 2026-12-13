@@ -12,10 +12,17 @@ import {
 export const SudokuGame: React.FC<GameComponentProps> = ({
   language,
   isPaused,
+  savedState,
+  onSaveState,
   onScoreChange,
   onGameOver,
 }) => {
+  const initialSolved = Array.isArray((savedState as { solvedIds?: string[] })?.solvedIds)
+    ? ((savedState as { solvedIds: string[] }).solvedIds ?? [])
+    : [];
+
   const [puzzleIdx, setPuzzleIdx] = useState(0);
+  const [solvedIds, setSolvedIds] = useState<string[]>(initialSolved);
   const puzzleData = SUDOKU_BANK[puzzleIdx];
   const initialBoard = useMemo(() => parseSudokuString(puzzleData.puzzle), [puzzleData]);
   const solution = useMemo(() => parseSudokuString(puzzleData.solution), [puzzleData]);
@@ -37,6 +44,16 @@ export const SudokuGame: React.FC<GameComponentProps> = ({
     setSelectedCell(null);
     setHintsUsed(0);
     onScoreChange(0);
+  };
+
+  const completePuzzle = (finalScore: number) => {
+    const nextSolved = solvedIds.includes(puzzleData.id)
+      ? solvedIds
+      : [...solvedIds, puzzleData.id];
+    setSolvedIds(nextSolved);
+    onSaveState?.({ solvedIds: nextSolved });
+    onScoreChange(finalScore);
+    onGameOver({ score: finalScore, won: true });
   };
 
   const applyDigit = (digit: number) => {
@@ -71,9 +88,9 @@ export const SudokuGame: React.FC<GameComponentProps> = ({
 
     if (isSudokuSolved(nextBoard, solution)) {
       const totalEditable = initialBoard.filter((v) => v === 0).length;
-      const finalScore = Math.max(100, totalEditable * 12 - hintsUsed * 25);
-      onScoreChange(finalScore);
-      onGameOver({ score: finalScore, won: true });
+      const diffMult = puzzleData.difficulty === 'hard' ? 16 : puzzleData.difficulty === 'medium' ? 14 : 12;
+      const finalScore = Math.max(100, totalEditable * diffMult - hintsUsed * 25);
+      completePuzzle(finalScore);
     }
   };
 
@@ -96,33 +113,50 @@ export const SudokuGame: React.FC<GameComponentProps> = ({
     if (isSudokuSolved(nextBoard, solution)) {
       const totalEditable = initialBoard.filter((v) => v === 0).length;
       const finalScore = Math.max(80, totalEditable * 12 - nextHints * 25);
-      onScoreChange(finalScore);
-      onGameOver({ score: finalScore, won: true });
+      completePuzzle(finalScore);
     }
   };
 
+  const diffLabel =
+    puzzleData.difficulty === 'easy'
+      ? language === 'id'
+        ? 'Mudah'
+        : 'Easy'
+      : puzzleData.difficulty === 'medium'
+        ? language === 'id'
+          ? 'Sedang'
+          : 'Medium'
+        : language === 'id'
+          ? 'Menantang'
+          : 'Hard';
+
   return (
     <div className="w-full max-w-md flex flex-col items-center gap-3">
-      {/* Puzzle selector */}
+      {/* Puzzle selector across 8 boards */}
       <div className="w-full flex items-center justify-between gap-2">
-        <div className="flex gap-1.5">
-          {SUDOKU_BANK.map((p, i) => (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => switchPuzzle(i)}
-              className={`min-h-[34px] px-2.5 rounded-lg text-xs font-semibold ${
-                puzzleIdx === i
-                  ? 'bg-[#6EB4FF] text-[#080D18]'
-                  : 'bg-[#172338] text-[#8996A8] hover:text-[#F5F7FB]'
-              }`}
-            >
-              #{i + 1}
-            </button>
-          ))}
+        <div className="flex gap-1 overflow-x-auto pb-0.5">
+          {SUDOKU_BANK.map((p, i) => {
+            const done = solvedIds.includes(p.id);
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => switchPuzzle(i)}
+                className={`min-h-[32px] px-2.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                  puzzleIdx === i
+                    ? 'bg-[#6EB4FF] text-[#080D18]'
+                    : done
+                      ? 'bg-[#4ADE80]/20 text-[#4ADE80]'
+                      : 'bg-[#172338] text-[#8996A8] hover:text-[#F5F7FB]'
+                }`}
+              >
+                {done ? '✓ ' : ''}#{i + 1}
+              </button>
+            );
+          })}
         </div>
-        <span className="text-xs text-[#8996A8] font-mono-num">
-          {language === 'id' ? 'Petunjuk' : 'Hints'}: {hintsUsed}
+        <span className="text-xs text-[#8996A8] font-mono-num shrink-0">
+          {diffLabel} · {hintsUsed}
         </span>
       </div>
 

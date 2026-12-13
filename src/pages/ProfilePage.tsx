@@ -7,7 +7,7 @@ import { TRANSLATIONS } from '../data/i18n';
 import type { AppRoute, Language, PlayerProfile, PlayerProgress } from '../types';
 import { AvatarArt } from '../components/AvatarArt';
 import { GameCard } from '../components/GameCard';
-import { getLevelProgress } from '../utils/progression';
+import { getLevelProgress, getNightRank } from '../utils/progression';
 
 interface ProfilePageProps {
   language: Language;
@@ -130,11 +130,18 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
       {/* Stats Summary */}
       <section className="rounded-2xl bg-[#111827] border border-white/[0.08] p-5">
         <h2 className="text-base font-semibold text-[#F5F7FB] mb-4">{t.statsTitle}</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
           <div>
             <p className="text-xs text-[#8996A8]">Level</p>
             <p className="text-xl font-bold font-mono-num text-[#6EB4FF] mt-0.5">
               {levelInfo.level}
+            </p>
+            <p className="text-[11px] text-[#8996A8]">{getNightRank(levelInfo.level)[language]}</p>
+          </div>
+          <div>
+            <p className="text-xs text-[#8996A8]">{TRANSLATIONS[language].home.streakLabel}</p>
+            <p className="text-xl font-bold font-mono-num text-[#4ADE80] mt-0.5">
+              {progress.streak?.currentDays ?? 0} {TRANSLATIONS[language].home.daysUnit}
             </p>
           </div>
           <div>

@@ -38,11 +38,21 @@ test('2048 detects no available moves on locked board', () => {
   assert.equal(canMove2048(locked), false);
 });
 
-test('Sudoku bank solutions have zero conflicts and pass validation', () => {
+test('Sudoku bank solutions have zero conflicts and match all clue digits', () => {
+  assert.equal(SUDOKU_BANK.length, 8);
   for (const item of SUDOKU_BANK) {
+    const clue = parseSudokuString(item.puzzle);
     const sol = parseSudokuString(item.solution);
+    assert.equal(clue.length, 81);
+    assert.equal(sol.length, 81);
     assert.equal(getSudokuConflicts(sol).size, 0);
     assert.equal(isSudokuSolved(sol, sol), true);
+    for (let i = 0; i < 81; i++) {
+      assert.ok(sol[i] >= 1 && sol[i] <= 9, `Invalid digit in ${item.id}`);
+      if (clue[i] !== 0) {
+        assert.equal(clue[i], sol[i], `Clue mismatch at ${i} in ${item.id}`);
+      }
+    }
   }
   const broken = parseSudokuString(SUDOKU_BANK[0].solution);
   broken[0] = broken[1];
