@@ -1,0 +1,6 @@
+{
+  "name": "NIGHTVERSE",
+  "description": "All-in-one midnight mobile browser gaming platform with 16 lightweight offline-ready singleplayer games.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

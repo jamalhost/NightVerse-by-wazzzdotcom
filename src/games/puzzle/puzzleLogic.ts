@@ -1,0 +1,225 @@
+// Pure game logic for 2048, Sudoku, and Sliding Puzzle
+
+export type Direction = 'up' | 'down' | 'left' | 'right';
+export type Grid2048 = number[][];
+
+export function createEmpty2048(): Grid2048 {
+  return Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+}
+
+export function spawnTile2048(grid: Grid2048, rng = Math.random): Grid2048 {
+  const empty: Array<[number, number]> = [];
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      if (grid[r][c] === 0) empty.push([r, c]);
+    }
+  }
+  if (empty.length === 0) return grid;
+  const [r, c] = empty[Math.floor(rng() * empty.length)];
+  const next = grid.map((row) => [...row]);
+  next[r][c] = rng() < 0.9 ? 2 : 4;
+  return next;
+}
+
+export function init2048(rng = Math.random): Grid2048 {
+  let g = createEmpty2048();
+  g = spawnTile2048(g, rng);
+  g = spawnTile2048(g, rng);
+  return g;
+}
+
+function slideRowLeft(row: number[]): { nextRow: number[]; gained: number; moved: boolean } {
+  const nonZero = row.filter((v) => v !== 0);
+  const merged: number[] = [];
+  let gained = 0;
+  let i = 0;
+  while (i < nonZero.length) {
+    if (i + 1 < nonZero.length && nonZero[i] === nonZero[i + 1]) {
+      const val = nonZero[i] * 2;
+      merged.push(val);
+      gained += val;
+      i += 2;
+    } else {
+      merged.push(nonZero[i]);
+      i += 1;
+    }
+  }
+  while (merged.length < 4) merged.push(0);
+  const moved = merged.some((v, idx) => v !== row[idx]);
+  return { nextRow: merged, gained, moved };
+}
+
+function rotateGridCW(grid: Grid2048): Grid2048 {
+  const out = createEmpty2048();
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      out[c][3 - r] = grid[r][c];
+    }
+  }
+  return out;
+}
+
+export function move2048(
+  grid: Grid2048,
+  dir: Direction
+): { grid: Grid2048; gained: number; moved: boolean; reached2048: boolean } {
+  const rotationsNeeded = dir === 'left' ? 0 : dir === 'down' ? 1 : dir === 'right' ? 2 : 3;
+  let working = grid.map((r) => [...r]);
+  for (let i = 0; i < rotationsNeeded; i++) working = rotateGridCW(working);
+
+  let totalGained = 0;
+  let anyMoved = false;
+  const slid = working.map((row) => {
+    const res = slideRowLeft(row);
+    totalGained += res.gained;
+    if (res.moved) anyMoved = true;
+    return res.nextRow;
+  });
+
+  working = slid;
+  for (let i = 0; i < (4 - rotationsNeeded) % 4; i++) working = rotateGridCW(working);
+
+  const reached2048 = working.some((r) => r.some((v) => v >= 2048));
+  return { grid: working, gained: totalGained, moved: anyMoved, reached2048 };
+}
+
+export function canMove2048(grid: Grid2048): boolean {
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      if (grid[r][c] === 0) return true;
+      if (r < 3 && grid[r][c] === grid[r + 1][c]) return true;
+      if (c < 3 && grid[r][c] === grid[r][c + 1]) return true;
+    }
+  }
+  return false;
+}
+
+// ---------- SUDOKU ----------
+export interface SudokuPuzzle {
+  id: string;
+  difficulty: 'easy' | 'medium' | 'hard';
+  puzzle: string; // 81 chars '0'..'9'
+  solution: string; // 81 chars '1'..'9'
+}
+
+export const SUDOKU_BANK: SudokuPuzzle[] = [
+  {
+    id: 'sdk-easy-1',
+    difficulty: 'easy',
+    puzzle: '530070000600195000098000060800060003400803001700020006060000280000419005000080079',
+    solution: '534678912672195348198342567859761423426853791713924856961537284287419635345286179',
+  },
+  {
+    id: 'sdk-easy-2',
+    difficulty: 'easy',
+    puzzle: '009748000700602000020109000007986241264317598198524367900863020002491006000275900',
+    solution: '519748632783652419426139875357986241264317598198524367975863124832491756641275983',
+  },
+  {
+    id: 'sdk-med-1',
+    difficulty: 'medium',
+    puzzle: '020608000580009700000040000370000500600000004008000013000020000009800036000306090',
+    solution: '123678945584239761967145328372461589691583274458792613836924157219857436745316892',
+  },
+  {
+    id: 'sdk-hard-1',
+    difficulty: 'hard',
+    puzzle: '800000000003600000070090200050007000000045700000100030001000068008500010090000400',
+    solution: '812753649943682175675491283154237896369845721287169534521974368438526917796318452',
+  },
+];
+
+export function parseSudokuString(str: string): number[] {
+  return str.split('').map((ch) => Number(ch) || 0);
+}
+
+export function getSudokuConflicts(board: number[]): Set<number> {
+  const conflicts = new Set<number>();
+  for (let i = 0; i < 81; i++) {
+    const val = board[i];
+    if (val === 0) continue;
+    const row = Math.floor(i / 9);
+    const col = i % 9;
+    const boxR = Math.floor(row / 3) * 3;
+    const boxC = Math.floor(col / 3) * 3;
+
+    for (let k = 0; k < 9; k++) {
+      const rIdx = row * 9 + k;
+      if (rIdx !== i && board[rIdx] === val) conflicts.add(i);
+      const cIdx = k * 9 + col;
+      if (cIdx !== i && board[cIdx] === val) conflicts.add(i);
+      const bIdx = (boxR + Math.floor(k / 3)) * 9 + (boxC + (k % 3));
+      if (bIdx !== i && board[bIdx] === val) conflicts.add(i);
+    }
+  }
+  return conflicts;
+}
+
+export function isSudokuSolved(board: number[], solution: number[]): boolean {
+  if (board.length !== 81 || solution.length !== 81) return false;
+  return board.every((v, i) => v === solution[i]);
+}
+
+// ---------- SLIDING PUZZLE ----------
+export function countSlidingInversions(tiles: number[]): number {
+  let inv = 0;
+  for (let i = 0; i < tiles.length; i++) {
+    if (tiles[i] === 0) continue;
+    for (let j = i + 1; j < tiles.length; j++) {
+      if (tiles[j] !== 0 && tiles[i] > tiles[j]) inv++;
+    }
+  }
+  return inv;
+}
+
+export function isSlidingSolvable(tiles: number[], size: number): boolean {
+  const inv = countSlidingInversions(tiles);
+  if (size % 2 === 1) {
+    return inv % 2 === 0;
+  }
+  const blankIdx = tiles.indexOf(0);
+  const blankRowFromBottom = size - Math.floor(blankIdx / size);
+  if (blankRowFromBottom % 2 === 0) {
+    return inv % 2 === 1;
+  }
+  return inv % 2 === 0;
+}
+
+export function isSlidingSolved(tiles: number[]): boolean {
+  for (let i = 0; i < tiles.length - 1; i++) {
+    if (tiles[i] !== i + 1) return false;
+  }
+  return tiles[tiles.length - 1] === 0;
+}
+
+export function generateSolvableSlidingBoard(size = 4, rng = Math.random): number[] {
+  const total = size * size;
+  const arr = Array.from({ length: total }, (_, i) => (i + 1) % total);
+
+  // Fisher-Yates shuffle until solvable and not already solved
+  do {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+  } while (!isSlidingSolvable(arr, size) || isSlidingSolved(arr));
+
+  return arr;
+}
+
+export function canSlideTile(tiles: number[], index: number, size: number): boolean {
+  const blank = tiles.indexOf(0);
+  const r1 = Math.floor(index / size);
+  const c1 = index % size;
+  const r2 = Math.floor(blank / size);
+  const c2 = blank % size;
+  return Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1;
+}
+
+export function slideTile(tiles: number[], index: number, size: number): number[] {
+  if (!canSlideTile(tiles, index, size)) return tiles;
+  const blank = tiles.indexOf(0);
+  const next = [...tiles];
+  [next[blank], next[index]] = [next[index], next[blank]];
+  return next;
+}

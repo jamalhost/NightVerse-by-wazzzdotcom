@@ -1,0 +1,383 @@
+import type {
+  AchievementDefinition,
+  DailyChallenge,
+  GameCategory,
+  GameDefinition,
+  GameResult,
+  PlayerProgress,
+} from '../types';
+
+export const SAVE_SCHEMA_VERSION = 1;
+
+export function xpForLevel(level: number): number {
+  if (level <= 1) return 0;
+  // Smooth quadratic curve: L2=100, L3=250, L4=450, L5=700...
+  return Math.round(50 * (level - 1) * level);
+}
+
+export function calculateLevelFromXp(xp: number): number {
+  const safeXp = Math.max(0, Math.floor(xp));
+  let level = 1;
+  while (xpForLevel(level + 1) <= safeXp && level < 99) {
+    level++;
+  }
+  return level;
+}
+
+export function getLevelProgress(xp: number): {
+  level: number;
+  currentLevelXp: number;
+  nextLevelXp: number;
+  xpIntoLevel: number;
+  xpNeededForNext: number;
+  percent: number;
+} {
+  const level = calculateLevelFromXp(xp);
+  const currentLevelXp = xpForLevel(level);
+  const nextLevelXp = xpForLevel(level + 1);
+  const xpIntoLevel = Math.max(0, xp - currentLevelXp);
+  const span = Math.max(1, nextLevelXp - currentLevelXp);
+  return {
+    level,
+    currentLevelXp,
+    nextLevelXp,
+    xpIntoLevel,
+    xpNeededForNext: Math.max(0, nextLevelXp - xp),
+    percent: Math.min(100, Math.round((xpIntoLevel / span) * 100)),
+  };
+}
+
+export function getLocalDateKey(date: Date = new Date()): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function hashDateKey(dateKey: string): number {
+  let hash = 2166136261;
+  for (let i = 0; i < dateKey.length; i++) {
+    hash ^= dateKey.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+export const DAILY_CHALLENGE_POOL: Array<Omit<DailyChallenge, 'dateKey'>> = [
+  {
+    id: 'dc-snake-80',
+    gameId: 'snake',
+    title: { id: 'Pemburu Bintang', en: 'Midnight Serpent' },
+    description: { id: 'Capai minimal skor 80 di Snake.', en: 'Reach a score of 80 in Snake.' },
+    targetScore: 80,
+    xpReward: 75,
+  },
+  {
+    id: 'dc-2048-256',
+    gameId: '2048',
+    title: { id: 'Gabungan Malam', en: 'Night Merger' },
+    description: { id: 'Kumpulkan minimal 500 poin di 2048.', en: 'Score at least 500 points in 2048.' },
+    targetScore: 500,
+    xpReward: 80,
+  },
+  {
+    id: 'dc-memory-win',
+    gameId: 'memory-match',
+    title: { id: 'Ingatan Tajam', en: 'Sharp Recall' },
+    description: { id: 'Selesaikan satu papan Memory Match.', en: 'Complete a Memory Match board.' },
+    targetScore: 1,
+    xpReward: 70,
+  },
+  {
+    id: 'dc-reaction-350',
+    gameId: 'reaction-test',
+    title: { id: 'Refleks Kilat', en: 'Midnight Reflex' },
+    description: { id: 'Catat waktu reaksi di bawah 380 ms.', en: 'Record a reaction time under 380 ms.' },
+    targetScore: 380,
+    xpReward: 65,
+  },
+  {
+    id: 'dc-ttt-win',
+    gameId: 'tic-tac-toe',
+    title: { id: 'Taktik Cerdas', en: 'Grid Tactician' },
+    description: { id: 'Menangkan 1 ronde Tic Tac Toe melawan komputer.', en: 'Win 1 round of Tic Tac Toe against the computer.' },
+    targetScore: 1,
+    xpReward: 60,
+  },
+  {
+    id: 'dc-breakout-120',
+    gameId: 'breakout',
+    title: { id: 'Penghancur Blok', en: 'Brick Breaker' },
+    description: { id: 'Capai minimal 120 poin di Breakout.', en: 'Score at least 120 points in Breakout.' },
+    targetScore: 120,
+    xpReward: 80,
+  },
+  {
+    id: 'dc-word-guess-win',
+    gameId: 'word-guess',
+    title: { id: 'Ahli Kata', en: 'Word Solver' },
+    description: { id: 'Tebak kata rahasia dengan benar di Word Guess.', en: 'Correctly solve a Word Guess puzzle.' },
+    targetScore: 1,
+    xpReward: 75,
+  },
+  {
+    id: 'dc-maze-clear',
+    gameId: 'maze-escape',
+    title: { id: 'Penjelajah Labirin', en: 'Labyrinth Runner' },
+    description: { id: 'Keluar dari minimal 1 labirin di Maze Escape.', en: 'Escape at least 1 labyrinth in Maze Escape.' },
+    targetScore: 1,
+    xpReward: 75,
+  },
+  {
+    id: 'dc-fishing-3',
+    gameId: 'night-fishing',
+    title: { id: 'Pemancing Tenang', en: 'Quiet Angler' },
+    description: { id: 'Tangkap minimal 3 ikan di Night Fishing.', en: 'Catch at least 3 fish in Night Fishing.' },
+    targetScore: 3,
+    xpReward: 70,
+  },
+  {
+    id: 'dc-starlight-1',
+    gameId: 'starlight-connect',
+    title: { id: 'Penjaga Rasi', en: 'Star Weaver' },
+    description: { id: 'Selesaikan 1 rasi bintang di Starlight Connect.', en: 'Complete 1 constellation in Starlight Connect.' },
+    targetScore: 1,
+    xpReward: 65,
+  },
+];
+
+export function getDailyChallengeForDate(dateKey: string): DailyChallenge {
+  const index = hashDateKey(dateKey) % DAILY_CHALLENGE_POOL.length;
+  return {
+    ...DAILY_CHALLENGE_POOL[index],
+    dateKey,
+  };
+}
+
+export function isDailyChallengeSatisfied(
+  challenge: DailyChallenge,
+  gameId: string,
+  result: GameResult,
+  gamesMap: Record<string, GameDefinition>
+): boolean {
+  if (challenge.gameId !== gameId) return false;
+  const def = gamesMap[gameId];
+  if (def?.lowerIsBetter) {
+    return result.won && result.score > 0 && result.score <= challenge.targetScore;
+  }
+  if (challenge.targetScore === 1) {
+    return result.won || result.score >= 1;
+  }
+  return result.score >= challenge.targetScore;
+}
+
+/**
+ * Prevents repeatedly claiming the same date or backdating device clock
+ * by tracking completedDates AND monotonic maxDateSeen + minimum cooldown.
+ */
+export function canClaimDailyChallenge(
+  progress: PlayerProgress,
+  dateKey: string,
+  nowMs: number = Date.now()
+): boolean {
+  const dc = progress.dailyChallenge;
+  if (dc.completedDates.includes(dateKey)) return false;
+  if (dc.maxDateSeen && dateKey < dc.maxDateSeen) return false;
+  if (dc.lastClaimedAt > 0 && nowMs - dc.lastClaimedAt < 60_000) return false;
+  return true;
+}
+
+export function createInitialProgress(): PlayerProgress {
+  return {
+    schemaVersion: SAVE_SCHEMA_VERSION,
+    xp: 0,
+    level: 1,
+    totalGamesPlayed: 0,
+    unlockedAchievements: [],
+    favorites: [],
+    recentlyPlayed: [],
+    perGameStats: {},
+    gameSaves: {},
+    dailyChallenge: {
+      completedDates: [],
+      lastClaimedAt: 0,
+      maxDateSeen: getLocalDateKey(),
+    },
+  };
+}
+
+export function evaluateAchievements(
+  progress: PlayerProgress,
+  achievements: AchievementDefinition[],
+  gamesMap: Record<string, GameDefinition>
+): string[] {
+  const newlyUnlocked: string[] = [];
+
+  for (const ach of achievements) {
+    if (progress.unlockedAchievements.includes(ach.id)) continue;
+
+    let met = false;
+    switch (ach.conditionType) {
+      case 'games_played':
+        met = progress.totalGamesPlayed >= ach.targetValue;
+        break;
+      case 'unique_games':
+        met = Object.keys(progress.perGameStats).length >= ach.targetValue;
+        break;
+      case 'category_plays': {
+        if (!ach.targetCategory) break;
+        const plays = Object.entries(progress.perGameStats).reduce((sum, [gid, stat]) => {
+          return gamesMap[gid]?.category === ach.targetCategory ? sum + stat.plays : sum;
+        }, 0);
+        met = plays >= ach.targetValue;
+        break;
+      }
+      case 'specific_game_win': {
+        if (!ach.targetGameId) break;
+        const stat = progress.perGameStats[ach.targetGameId];
+        met = (stat?.wins ?? 0) >= ach.targetValue;
+        break;
+      }
+      case 'daily_challenge':
+        met = progress.dailyChallenge.completedDates.length >= ach.targetValue;
+        break;
+      case 'favorites_count':
+        met = progress.favorites.length >= ach.targetValue;
+        break;
+      case 'level_reached':
+        met = progress.level >= ach.targetValue;
+        break;
+    }
+
+    if (met) {
+      newlyUnlocked.push(ach.id);
+    }
+  }
+
+  return newlyUnlocked;
+}
+
+export function applyGameResultToProgress(
+  prev: PlayerProgress,
+  gameId: string,
+  result: GameResult,
+  gamesMap: Record<string, GameDefinition>,
+  achievements: AchievementDefinition[],
+  now: Date = new Date()
+): {
+  nextProgress: PlayerProgress;
+  xpEarned: number;
+  isNewBest: boolean;
+  newlyUnlockedAchievements: string[];
+  dailyCompletedNow: boolean;
+} {
+  const def = gamesMap[gameId];
+  const dateKey = getLocalDateKey(now);
+  const nowIso = now.toISOString();
+
+  const existingStat = prev.perGameStats[gameId] ?? {
+    plays: 0,
+    wins: 0,
+    bestScore: null,
+    lastPlayedAt: nowIso,
+  };
+
+  let isNewBest = false;
+  let nextBest = existingStat.bestScore;
+  if (result.score > 0 || !def?.lowerIsBetter) {
+    if (existingStat.bestScore === null) {
+      if (result.score > 0) {
+        nextBest = result.score;
+        isNewBest = true;
+      }
+    } else if (def?.lowerIsBetter) {
+      if (result.score > 0 && result.score < existingStat.bestScore) {
+        nextBest = result.score;
+        isNewBest = true;
+      }
+    } else if (result.score > existingStat.bestScore) {
+      nextBest = result.score;
+      isNewBest = true;
+    }
+  }
+
+  const basePlayXp = result.xpEarned ?? (result.won ? 35 : 15);
+  let totalXpEarned = basePlayXp + (isNewBest ? 15 : 0);
+
+  const daily = getDailyChallengeForDate(dateKey);
+  let dailyCompletedNow = false;
+  const nextCompletedDates = [...prev.dailyChallenge.completedDates];
+  let nextLastClaimedAt = prev.dailyChallenge.lastClaimedAt;
+
+  if (
+    canClaimDailyChallenge(prev, dateKey, now.getTime()) &&
+    isDailyChallengeSatisfied(daily, gameId, result, gamesMap)
+  ) {
+    dailyCompletedNow = true;
+    nextCompletedDates.push(dateKey);
+    nextLastClaimedAt = now.getTime();
+    totalXpEarned += daily.xpReward;
+  }
+
+  const nextRecent = [gameId, ...prev.recentlyPlayed.filter((id) => id !== gameId)].slice(0, 8);
+  const maxDateSeen =
+    prev.dailyChallenge.maxDateSeen && prev.dailyChallenge.maxDateSeen > dateKey
+      ? prev.dailyChallenge.maxDateSeen
+      : dateKey;
+
+  const intermediate: PlayerProgress = {
+    ...prev,
+    xp: prev.xp + totalXpEarned,
+    level: calculateLevelFromXp(prev.xp + totalXpEarned),
+    totalGamesPlayed: prev.totalGamesPlayed + 1,
+    recentlyPlayed: nextRecent,
+    perGameStats: {
+      ...prev.perGameStats,
+      [gameId]: {
+        plays: existingStat.plays + 1,
+        wins: existingStat.wins + (result.won ? 1 : 0),
+        bestScore: nextBest,
+        lastPlayedAt: nowIso,
+      },
+    },
+    dailyChallenge: {
+      completedDates: nextCompletedDates,
+      lastClaimedAt: nextLastClaimedAt,
+      maxDateSeen,
+    },
+  };
+
+  const newlyUnlocked = evaluateAchievements(intermediate, achievements, gamesMap);
+  const bonusAchievementXp = newlyUnlocked.reduce((sum, id) => {
+    const ach = achievements.find((a) => a.id === id);
+    return sum + (ach?.xpReward ?? 0);
+  }, 0);
+
+  const finalXp = intermediate.xp + bonusAchievementXp;
+  const nextProgress: PlayerProgress = {
+    ...intermediate,
+    xp: finalXp,
+    level: calculateLevelFromXp(finalXp),
+    unlockedAchievements: [...intermediate.unlockedAchievements, ...newlyUnlocked],
+  };
+
+  return {
+    nextProgress,
+    xpEarned: totalXpEarned + bonusAchievementXp,
+    isNewBest,
+    newlyUnlockedAchievements: newlyUnlocked,
+    dailyCompletedNow,
+  };
+}
+
+export function pickQuickPlayGame(
+  games: GameDefinition[],
+  category: GameCategory | 'ALL' = 'ALL',
+  excludeGameId?: string
+): GameDefinition | null {
+  const pool = games.filter((g) => (category === 'ALL' ? true : g.category === category));
+  if (pool.length === 0) return null;
+  const filtered = pool.length > 1 && excludeGameId ? pool.filter((g) => g.id !== excludeGameId) : pool;
+  const idx = Math.floor(Math.random() * filtered.length);
+  return filtered[idx] ?? pool[0];
+}
