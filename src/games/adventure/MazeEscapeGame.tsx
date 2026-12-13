@@ -4,7 +4,7 @@ import { audioEngine } from '../../services/audio';
 import type { GameComponentProps } from '../../types';
 import { generateMaze, type MazeData } from './mazeLogic';
 
-const MAZE_SIZES = [7, 9, 11, 13, 15, 17];
+const MAZE_SIZES = [7, 9, 11, 13, 15, 17, 17, 19, 19, 21];
 
 export const MazeEscapeGame: React.FC<GameComponentProps> = ({
   language,

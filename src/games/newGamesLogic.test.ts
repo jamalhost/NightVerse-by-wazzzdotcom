@@ -14,6 +14,9 @@ import {
 } from './puzzle/lightsOutLogic';
 import { DUNGEON_LEVELS, initDungeonState, stepDungeon } from './adventure/dungeonLogic';
 import { scoreTriviaAnswer, TRIVIA_LEVELS } from './quiz/triviaData';
+import { getNonogramClues, isNonogramSolved, NONOGRAM_LEVELS } from './puzzle/nonogramLogic';
+import { caesarShiftText, CIPHER_CASES } from './mystery/cipherData';
+import { matchesPotionRecipe, POTION_ORDERS } from './simulation/potionData';
 
 test('Minesweeper first click neighborhood is always safe and flood fill + win works', () => {
   const board = populateMinesweeperBoard(7, 7, 7, 3, 3);
@@ -31,8 +34,8 @@ test('Minesweeper first click neighborhood is always safe and flood fill + win w
   assert.equal(isMinesweeperWon(board), false);
 });
 
-test('Lights Out all 8 levels are non-solved initially and solved when reversing seedTaps', () => {
-  assert.equal(LIGHTSOUT_LEVELS.length, 8);
+test('Lights Out all 12 levels are non-solved initially and solved when reversing seedTaps', () => {
+  assert.equal(LIGHTSOUT_LEVELS.length, 12);
   for (const lvl of LIGHTSOUT_LEVELS) {
     let grid = buildLightsOutBoard(lvl.size, lvl.seedTaps);
     assert.equal(isLightsOutSolved(grid), false, `Level ${lvl.level} should not start solved`);
@@ -43,8 +46,8 @@ test('Lights Out all 8 levels are non-solved initially and solved when reversing
   }
 });
 
-test('Shadow Ruins all 5 levels initialize cleanly, collect keys/shards, and move sentinels', () => {
-  assert.equal(DUNGEON_LEVELS.length, 5);
+test('Shadow Ruins all 8 levels initialize cleanly, collect keys/shards, and move sentinels', () => {
+  assert.equal(DUNGEON_LEVELS.length, 8);
   for (let i = 0; i < DUNGEON_LEVELS.length; i++) {
     const st = initDungeonState(i);
     assert.equal(st.level, i + 1);
@@ -54,7 +57,6 @@ test('Shadow Ruins all 5 levels initialize cleanly, collect keys/shards, and mov
     assert.equal(st.wallSet.has(`${st.exit.r},${st.exit.c}`), false);
   }
 
-  // Test moving in floor 1
   const st0 = initDungeonState(0);
   const res = stepDungeon(st0, -1, 0);
   assert.equal(res.event, 'move');
@@ -62,8 +64,8 @@ test('Shadow Ruins all 5 levels initialize cleanly, collect keys/shards, and mov
   assert.equal(res.nextState.steps, 1);
 });
 
-test('Midnight Trivia has 5 levels with valid bilingual options and streak scoring', () => {
-  assert.equal(TRIVIA_LEVELS.length, 5);
+test('Midnight Trivia has 8 levels with valid bilingual options and streak scoring', () => {
+  assert.equal(TRIVIA_LEVELS.length, 8);
   for (const lvl of TRIVIA_LEVELS) {
     assert.ok(lvl.questions.length >= 5);
     for (const q of lvl.questions) {
@@ -75,4 +77,34 @@ test('Midnight Trivia has 5 levels with valid bilingual options and streak scori
   assert.equal(scoreTriviaAnswer(false, 0), 0);
   assert.equal(scoreTriviaAnswer(true, 1), 20);
   assert.equal(scoreTriviaAnswer(true, 4), 35);
+});
+
+test('Star Nonogram 8 levels have valid square matrices, clue sums, and solve detection', () => {
+  assert.equal(NONOGRAM_LEVELS.length, 8);
+  for (const lvl of NONOGRAM_LEVELS) {
+    assert.equal(lvl.solution.length, lvl.size);
+    const clues = getNonogramClues(lvl.solution);
+    assert.equal(clues.rows.length, lvl.size);
+    assert.equal(clues.cols.length, lvl.size);
+    assert.equal(isNonogramSolved(lvl.solution, lvl.solution), true);
+  }
+});
+
+test('Midnight Cipher Caesar shift round-trips across all 6 cases', () => {
+  assert.equal(CIPHER_CASES.length, 6);
+  for (const c of CIPHER_CASES) {
+    for (const lang of ['id', 'en'] as const) {
+      const encoded = caesarShiftText(c.plaintext[lang], c.shift);
+      assert.notEqual(encoded, c.plaintext[lang]);
+      const decoded = caesarShiftText(encoded, -c.shift);
+      assert.equal(decoded, c.plaintext[lang]);
+    }
+  }
+});
+
+test('Astral Apothecary orders validate exact recipe ingredients across 6 levels', () => {
+  assert.equal(POTION_ORDERS.length, 6);
+  const order1 = POTION_ORDERS[0];
+  assert.equal(matchesPotionRecipe({ ...order1.recipe }, order1.recipe), true);
+  assert.equal(matchesPotionRecipe({ ...order1.recipe, ember: 1 }, order1.recipe), false);
 });

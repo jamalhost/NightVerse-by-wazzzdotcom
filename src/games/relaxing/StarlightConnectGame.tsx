@@ -82,6 +82,33 @@ const CONSTELLATIONS: Constellation[] = [
       { x: 265, y: 80 },
     ],
   },
+  {
+    id: 'serpentis',
+    name: { id: 'Ular Langit', en: 'Night Serpentis' },
+    points: [
+      { x: 48, y: 180 },
+      { x: 95, y: 145 },
+      { x: 80, y: 95 },
+      { x: 140, y: 70 },
+      { x: 195, y: 115 },
+      { x: 255, y: 70 },
+      { x: 270, y: 140 },
+    ],
+  },
+  {
+    id: 'phoenix',
+    name: { id: 'Feniks Malam', en: 'Astral Phoenix' },
+    points: [
+      { x: 160, y: 40 },
+      { x: 120, y: 90 },
+      { x: 55, y: 75 },
+      { x: 105, y: 145 },
+      { x: 160, y: 205 },
+      { x: 215, y: 145 },
+      { x: 265, y: 75 },
+      { x: 200, y: 90 },
+    ],
+  },
 ];
 
 const CHIME_SCALE = [1, 1.125, 1.25, 1.5, 1.667, 2, 2.25];

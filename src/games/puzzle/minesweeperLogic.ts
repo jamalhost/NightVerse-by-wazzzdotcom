@@ -17,8 +17,10 @@ export interface MinesweeperLevel {
 
 export const MINESWEEPER_LEVELS: MinesweeperLevel[] = [
   { level: 1, rows: 7, cols: 7, mines: 7, label: { id: 'Lv 1 · 7×7', en: 'Lv 1 · 7×7' } },
-  { level: 2, rows: 9, cols: 9, mines: 12, label: { id: 'Lv 2 · 9×9', en: 'Lv 2 · 9×9' } },
-  { level: 3, rows: 10, cols: 10, mines: 18, label: { id: 'Lv 3 · 10×10', en: 'Lv 3 · 10×10' } },
+  { level: 2, rows: 8, cols: 8, mines: 10, label: { id: 'Lv 2 · 8×8', en: 'Lv 2 · 8×8' } },
+  { level: 3, rows: 9, cols: 9, mines: 13, label: { id: 'Lv 3 · 9×9', en: 'Lv 3 · 9×9' } },
+  { level: 4, rows: 10, cols: 10, mines: 18, label: { id: 'Lv 4 · 10×10', en: 'Lv 4 · 10×10' } },
+  { level: 5, rows: 12, cols: 12, mines: 26, label: { id: 'Lv 5 · 12×12', en: 'Lv 5 · 12×12' } },
 ];
 
 export function createEmptyMinesweeperBoard(rows: number, cols: number): MinesweeperCell[][] {

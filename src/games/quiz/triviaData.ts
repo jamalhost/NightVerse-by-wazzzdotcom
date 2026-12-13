@@ -445,6 +445,264 @@ export const TRIVIA_LEVELS: TriviaLevel[] = [
       },
     ],
   },
+  {
+    level: 6,
+    title: { id: 'Lv 6 · Teknologi & Kode', en: 'Lv 6 · Tech & Code' },
+    questions: [
+      {
+        id: 'tek-1',
+        prompt: {
+          id: 'Dalam sistem bilangan biner komputer, satu byte terdiri dari berapa bit?',
+          en: 'In binary computing, how many bits make up one byte?',
+        },
+        options: {
+          id: ['4 bit', '8 bit', '16 bit', '32 bit'],
+          en: ['4 bits', '8 bits', '16 bits', '32 bits'],
+        },
+        correctIndex: 1,
+        fact: {
+          id: 'Satu byte standar terdiri dari 8 bit dan dapat merepresentasikan 256 nilai berbeda.',
+          en: 'One standard byte equals 8 bits, representing 256 possible values.',
+        },
+      },
+      {
+        id: 'tek-2',
+        prompt: {
+          id: 'Singkatan HTML merupakan kependekan dari...',
+          en: 'HTML stands for...',
+        },
+        options: {
+          id: ['HyperText Markup Language', 'High Transfer Machine Logic', 'Hyper Terminal Media Link', 'Host Text Mode Layer'],
+          en: ['HyperText Markup Language', 'High Transfer Machine Logic', 'Hyper Terminal Media Link', 'Host Text Mode Layer'],
+        },
+        correctIndex: 0,
+        fact: {
+          id: 'HTML adalah bahasa standar untuk menyusun struktur halaman web di seluruh dunia.',
+          en: 'HTML is the foundational markup language for structuring web pages worldwide.',
+        },
+      },
+      {
+        id: 'tek-3',
+        prompt: {
+          id: 'Kode warna heksadesimal #FFFFFF merepresentasikan warna...',
+          en: 'The hexadecimal color code #FFFFFF represents...',
+        },
+        options: {
+          id: ['Hitam pekat', 'Biru tua', 'Putih murni', 'Abu-abu'],
+          en: ['Pure black', 'Deep blue', 'Pure white', 'Gray'],
+        },
+        correctIndex: 2,
+        fact: {
+          id: 'Nilai maksimal FF pada kanal Merah, Hijau, dan Biru menghasilkan cahaya putih murni.',
+          en: 'Maximum FF across Red, Green, and Blue channels combines into pure white.',
+        },
+      },
+      {
+        id: 'tek-4',
+        prompt: {
+          id: 'Protokol apa yang mengenkripsi lalu lintas antara browser dan situs web dengan simbol gembok?',
+          en: 'Which protocol encrypts browser-to-website traffic with a padlock indicator?',
+        },
+        options: {
+          id: ['FTP', 'HTTPS', 'SMTP', 'TELNET'],
+          en: ['FTP', 'HTTPS', 'SMTP', 'TELNET'],
+        },
+        correctIndex: 1,
+        fact: {
+          id: 'HTTPS menambahkan enkripsi TLS di atas HTTP agar pertukaran data tetap aman.',
+          en: 'HTTPS layers TLS encryption on top of HTTP to protect data in transit.',
+        },
+      },
+      {
+        id: 'tek-5',
+        prompt: {
+          id: 'Struktur data manakah yang mengikuti prinsip LIFO (Last In, First Out)?',
+          en: 'Which data structure follows the LIFO (Last In, First Out) principle?',
+        },
+        options: {
+          id: ['Queue (Antrean)', 'Stack (Tumpukan)', 'Hash Table', 'Binary Tree'],
+          en: ['Queue', 'Stack', 'Hash Table', 'Binary Tree'],
+        },
+        correctIndex: 1,
+        fact: {
+          id: 'Elemen terakhir yang masuk ke Stack adalah elemen pertama yang dikeluarkan.',
+          en: 'The most recently pushed item onto a Stack is always popped first.',
+        },
+      },
+    ],
+  },
+  {
+    level: 7,
+    title: { id: 'Lv 7 · Sejarah & Penemuan', en: 'Lv 7 · History & Discovery' },
+    questions: [
+      {
+        id: 'his-1',
+        prompt: {
+          id: 'Siapa ilmuwan yang merumuskan hukum gravitasi universal setelah mengamati gerak planet dan benda jatuh?',
+          en: 'Which scientist formulated the law of universal gravitation?',
+        },
+        options: {
+          id: ['Galileo Galilei', 'Isaac Newton', 'Johannes Kepler', 'Nikola Tesla'],
+          en: ['Galileo Galilei', 'Isaac Newton', 'Johannes Kepler', 'Nikola Tesla'],
+        },
+        correctIndex: 1,
+        fact: {
+          id: 'Isaac Newton menerbitkan karyanya dalam buku Principia Mathematica pada 1687.',
+          en: 'Isaac Newton published his universal gravitation laws in Principia Mathematica in 1687.',
+        },
+      },
+      {
+        id: 'his-2',
+        prompt: {
+          id: 'Misi ruang angkasa Apollo 11 mendaratkan manusia pertama di Bulan pada tahun...',
+          en: 'The Apollo 11 mission first landed humans on the Moon in...',
+        },
+        options: {
+          id: ['1961', '1965', '1969', '1973'],
+          en: ['1961', '1965', '1969', '1973'],
+        },
+        correctIndex: 2,
+        fact: {
+          id: 'Neil Armstrong dan Buzz Aldrin mendarat di Mare Tranquillitatis pada Juli 1969.',
+          en: 'Neil Armstrong and Buzz Aldrin touched down on the Sea of Tranquility in July 1969.',
+        },
+      },
+      {
+        id: 'his-3',
+        prompt: {
+          id: 'Kompas magnetik pertama kali dikembangkan sebagai alat navigasi dan penentu arah di peradaban...',
+          en: 'The magnetic compass was first developed for orientation and navigation in...',
+        },
+        options: {
+          id: ['Tiongkok Kuno', 'Romawi Kuno', 'Viking Skandinavia', 'Maya'],
+          en: ['Ancient China', 'Ancient Rome', 'Norse Scandinavia', 'Maya'],
+        },
+        correctIndex: 0,
+        fact: {
+          id: 'Alat penunjuk arah dari batu lodestone sudah tercatat sejak era Dinasti Han.',
+          en: 'Lodestone south-pointing spoons date back to the Han Dynasty in China.',
+        },
+      },
+      {
+        id: 'his-4',
+        prompt: {
+          id: 'Penemuan antibiotik penisilin pada tahun 1928 dipelopori oleh...',
+          en: 'The 1928 discovery of penicillin is credited to...',
+        },
+        options: {
+          id: ['Louis Pasteur', 'Alexander Fleming', 'Marie Curie', 'Edward Jenner'],
+          en: ['Louis Pasteur', 'Alexander Fleming', 'Marie Curie', 'Edward Jenner'],
+        },
+        correctIndex: 1,
+        fact: {
+          id: 'Alexander Fleming menemukan jamur Penicillium secara tidak sengaja menghambat bakteri.',
+          en: 'Alexander Fleming noticed Penicillium mold halting bacterial growth in a Petri dish.',
+        },
+      },
+      {
+        id: 'his-5',
+        prompt: {
+          id: 'Siapakah penulis program komputer pertama di dunia pada abad ke-19 untuk Mesin Analitik?',
+          en: 'Who wrote the world’s first published computer algorithm in the 19th century for the Analytical Engine?',
+        },
+        options: {
+          id: ['Ada Lovelace', 'Grace Hopper', 'Alan Turing', 'Charles Babbage'],
+          en: ['Ada Lovelace', 'Grace Hopper', 'Alan Turing', 'Charles Babbage'],
+        },
+        correctIndex: 0,
+        fact: {
+          id: 'Ada Lovelace menyusun algoritma untuk menghitung bilangan Bernoulli pada tahun 1843.',
+          en: 'Ada Lovelace authored an algorithm for Bernoulli numbers in 1843.',
+        },
+      },
+    ],
+  },
+  {
+    level: 8,
+    title: { id: 'Lv 8 · Kosmos & Mitologi', en: 'Lv 8 · Cosmos & Mythology' },
+    questions: [
+      {
+        id: 'myt-1',
+        prompt: {
+          id: 'Rasi bintang manakah yang dikenal luas sebagai penunjuk arah utara di belahan Bumi utara?',
+          en: 'Which bright star in Ursa Minor serves as the northern celestial pole marker?',
+        },
+        options: {
+          id: ['Rigel', 'Polaris', 'Aldebaran', 'Altair'],
+          en: ['Rigel', 'Polaris', 'Aldebaran', 'Altair'],
+        },
+        correctIndex: 1,
+        fact: {
+          id: 'Polaris terletak hampir sejajar dengan sumbu rotasi utara Bumi.',
+          en: 'Polaris sits closely aligned with Earth’s northern rotational axis.',
+        },
+      },
+      {
+        id: 'myt-2',
+        prompt: {
+          id: 'Nama planet Mars diambil dari dewa perang dalam mitologi...',
+          en: 'The planet Mars is named after the god of war in which mythology?',
+        },
+        options: {
+          id: ['Yunani', 'Romawi', 'Nordik', 'Mesir'],
+          en: ['Greek', 'Roman', 'Norse', 'Egyptian'],
+        },
+        correctIndex: 1,
+        fact: {
+          id: 'Warna kemerahan dari oksida besi di permukaannya membuat bangsa Romawi menamainya Mars.',
+          en: 'Its iron-oxide crimson tint inspired the Roman name Mars.',
+        },
+      },
+      {
+        id: 'myt-3',
+        prompt: {
+          id: 'Dalam navigasi langit belahan Bumi selatan, empat bintang terang membentuk salib yang disebut...',
+          en: 'In southern hemisphere skies, four bright stars form the famous cross constellation called...',
+        },
+        options: {
+          id: ['Crux (Salib Selatan)', 'Lyra', 'Perseus', 'Aquarius'],
+          en: ['Crux (Southern Cross)', 'Lyra', 'Perseus', 'Aquarius'],
+        },
+        correctIndex: 0,
+        fact: {
+          id: 'Rasi Crux membantu pelaut Nusantara dan Pasifik menentukan arah selatan di malam hari.',
+          en: 'Crux guided Pacific and Indonesian mariners south across night oceans.',
+        },
+      },
+      {
+        id: 'myt-4',
+        prompt: {
+          id: 'Satelit alami terbesar milik planet Saturnus yang memiliki atmosfer tebal adalah...',
+          en: 'Saturn’s largest moon, famous for its dense hazy atmosphere, is...',
+        },
+        options: {
+          id: ['Europa', 'Io', 'Titan', 'Triton'],
+          en: ['Europa', 'Io', 'Titan', 'Triton'],
+        },
+        correctIndex: 2,
+        fact: {
+          id: 'Titan bahkan memiliki danau metana cair dan lebih besar dari planet Merkurius.',
+          en: 'Titan boasts liquid hydrocarbon lakes and is larger in diameter than Mercury.',
+        },
+      },
+      {
+        id: 'myt-5',
+        prompt: {
+          id: 'Fenomena cahaya warna-warni di langit malam kutub akibat angin surya disebut...',
+          en: 'The colorful ribbons of light across polar night skies caused by solar wind are called...',
+        },
+        options: {
+          id: ['Fatamorgana', 'Aurora', 'Supernova', 'Zodiak'],
+          en: ['Mirage', 'Aurora', 'Supernova', 'Zodiac'],
+        },
+        correctIndex: 1,
+        fact: {
+          id: 'Aurora terjadi ketika partikel bermuatan Matahari bertumbukan dengan atmosfer atas Bumi.',
+          en: 'Auroras ignite when charged solar particles collide with Earth’s upper atmosphere.',
+        },
+      },
+    ],
+  },
 ];
 
 export function scoreTriviaAnswer(correct: boolean, nextStreak: number): number {

@@ -1,12 +1,14 @@
 import React from 'react';
 import {
   Award,
+  Binary,
   BookOpen,
   Brain,
   CalendarCheck,
   Compass,
   Crown,
   Flame,
+  FlaskConical,
   Gamepad2,
   Grid3x3,
   Heart,
@@ -17,6 +19,7 @@ import {
   Search,
   Shield,
   Sparkles,
+  Trophy,
   Zap,
 } from 'lucide-react';
 import { ACHIEVEMENTS } from '../data/achievements';
@@ -47,6 +50,9 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   BookOpen,
   Crown,
   Zap,
+  Trophy,
+  Binary,
+  FlaskConical,
 };
 
 export const AchievementsPage: React.FC<AchievementsPageProps> = ({ language, progress }) => {

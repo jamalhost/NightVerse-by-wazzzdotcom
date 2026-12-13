@@ -39,7 +39,7 @@ test('2048 detects no available moves on locked board', () => {
 });
 
 test('Sudoku bank solutions have zero conflicts and match all clue digits', () => {
-  assert.equal(SUDOKU_BANK.length, 8);
+  assert.equal(SUDOKU_BANK.length, 12);
   for (const item of SUDOKU_BANK) {
     const clue = parseSudokuString(item.puzzle);
     const sol = parseSudokuString(item.solution);

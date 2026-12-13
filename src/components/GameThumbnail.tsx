@@ -288,6 +288,78 @@ const GameSvgArtwork: React.FC<{ game: GameDefinition }> = ({ game }) => {
           <text x="160" y="112" textAnchor="middle" fill="#F5F7FB" fontSize="20" fontWeight="800">CHROMA</text>
         </svg>
       );
+    case 'orbit-dash':
+      return (
+        <svg viewBox="0 0 320 200" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="200" fill="#091020" />
+          <circle cx="160" cy="100" r="74" stroke="#A78BFA" strokeOpacity="0.32" strokeWidth="2" fill="none" />
+          <circle cx="160" cy="100" r="46" stroke="#6EB4FF" strokeOpacity="0.35" strokeWidth="2" fill="none" />
+          <circle cx="160" cy="100" r="18" fill="#1E2E4A" stroke="#6EB4FF" strokeOpacity="0.5" />
+          <circle cx="160" cy="26" r="8" fill="#F5F7FB" />
+          <circle cx="222" cy="138" r="8" fill="#FB7185" />
+          <circle cx="114" cy="100" r="7" fill="#4ADE80" />
+        </svg>
+      );
+    case 'nonogram':
+      return (
+        <svg viewBox="0 0 320 200" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="200" fill="#0D1526" />
+          {[0, 1, 2, 3, 4].map((r) =>
+            [0, 1, 2, 3, 4].map((c) => {
+              const filled = (r === 2 || c === 2);
+              return (
+                <rect
+                  key={`${r}-${c}`}
+                  x={105 + c * 24}
+                  y={42 + r * 24}
+                  width="20"
+                  height="20"
+                  rx="4"
+                  fill={filled ? '#6EB4FF' : '#172338'}
+                />
+              );
+            })
+          )}
+        </svg>
+      );
+    case 'void-jumper':
+      return (
+        <svg viewBox="0 0 320 200" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="200" fill="#091122" />
+          <rect x="64" y="148" width="76" height="10" rx="5" fill="#1E2E4A" stroke="#6EB4FF" />
+          <rect x="166" y="108" width="76" height="10" rx="5" fill="#A78BFA" />
+          <rect x="108" y="64" width="76" height="10" rx="5" fill="#1E2E4A" stroke="#4ADE80" />
+          <circle cx="146" cy="46" r="10" fill="#6EB4FF" stroke="#F5F7FB" strokeWidth="2" />
+        </svg>
+      );
+    case 'cipher-break':
+      return (
+        <svg viewBox="0 0 320 200" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="200" fill="#0E1324" />
+          <circle cx="160" cy="100" r="60" fill="#172338" stroke="#A78BFA" strokeOpacity="0.5" strokeWidth="2" />
+          <circle cx="160" cy="100" r="38" fill="#080D18" stroke="#6EB4FF" strokeOpacity="0.4" strokeWidth="2" />
+          <text x="160" y="106" textAnchor="middle" fill="#6EB4FF" fontSize="18" fontWeight="700">KEY</text>
+        </svg>
+      );
+    case 'potion-lab':
+      return (
+        <svg viewBox="0 0 320 200" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="200" fill="#0B1522" />
+          <path d="M142 42h36v26l34 62a16 16 0 0 1-14 24H122a16 16 0 0 1-14-24l34-62V42Z" fill="#172338" stroke="#4ADE80" strokeWidth="2.5" />
+          <path d="M120 128h80l10 18a8 8 0 0 1-7 12h-86a8 8 0 0 1-7-12l10-18Z" fill="#4ADE80" fillOpacity="0.7" />
+          <circle cx="148" cy="112" r="5" fill="#6EB4FF" />
+          <circle cx="172" cy="102" r="4" fill="#A78BFA" />
+        </svg>
+      );
+    case 'breath-lantern':
+      return (
+        <svg viewBox="0 0 320 200" className="w-full h-full" aria-hidden="true">
+          <rect width="320" height="200" fill="#091020" />
+          <circle cx="160" cy="100" r="64" fill="#A78BFA" fillOpacity="0.12" stroke="#A78BFA" strokeOpacity="0.35" />
+          <circle cx="160" cy="100" r="40" fill="#6EB4FF" fillOpacity="0.18" stroke="#6EB4FF" strokeOpacity="0.6" />
+          <circle cx="160" cy="100" r="18" fill="#F5F7FB" fillOpacity="0.85" />
+        </svg>
+      );
     default:
       return (
         <svg viewBox="0 0 320 200" className="w-full h-full" aria-hidden="true">

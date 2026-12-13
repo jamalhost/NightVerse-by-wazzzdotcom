@@ -27,12 +27,14 @@ const SnakeGame = lazy(() => import('../games/arcade/SnakeGame'));
 const PongGame = lazy(() => import('../games/arcade/PongGame'));
 const BreakoutGame = lazy(() => import('../games/arcade/BreakoutGame'));
 const StarDodgeGame = lazy(() => import('../games/arcade/StarDodgeGame'));
+const OrbitDashGame = lazy(() => import('../games/arcade/OrbitDashGame'));
 const Game2048 = lazy(() => import('../games/puzzle/Game2048'));
 const MemoryMatchGame = lazy(() => import('../games/puzzle/MemoryMatchGame'));
 const SudokuGame = lazy(() => import('../games/puzzle/SudokuGame'));
 const SlidingPuzzleGame = lazy(() => import('../games/puzzle/SlidingPuzzleGame'));
 const MinesweeperGame = lazy(() => import('../games/puzzle/MinesweeperGame'));
 const LightsOutGame = lazy(() => import('../games/puzzle/LightsOutGame'));
+const NonogramGame = lazy(() => import('../games/puzzle/NonogramGame'));
 const TicTacToeGame = lazy(() => import('../games/casual/TicTacToeGame'));
 const ReactionTestGame = lazy(() => import('../games/casual/ReactionTestGame'));
 const ColorMatchGame = lazy(() => import('../games/casual/ColorMatchGame'));
@@ -41,24 +43,30 @@ const WordGuessGame = lazy(() => import('../games/quiz/WordGuessGame'));
 const MidnightTriviaGame = lazy(() => import('../games/quiz/MidnightTriviaGame'));
 const MazeEscapeGame = lazy(() => import('../games/adventure/MazeEscapeGame'));
 const DungeonHopGame = lazy(() => import('../games/adventure/DungeonHopGame'));
+const VoidJumperGame = lazy(() => import('../games/adventure/VoidJumperGame'));
 const HiddenObjectsGame = lazy(() => import('../games/mystery/HiddenObjectsGame'));
 const MiniDetectiveGame = lazy(() => import('../games/mystery/MiniDetectiveGame'));
+const CipherBreakGame = lazy(() => import('../games/mystery/CipherBreakGame'));
 const NightFishingGame = lazy(() => import('../games/simulation/NightFishingGame'));
 const CozyGardenGame = lazy(() => import('../games/simulation/CozyGardenGame'));
+const PotionLabGame = lazy(() => import('../games/simulation/PotionLabGame'));
 const StarlightConnectGame = lazy(() => import('../games/relaxing/StarlightConnectGame'));
 const ZenMandalaGame = lazy(() => import('../games/relaxing/ZenMandalaGame'));
+const BreathLanternGame = lazy(() => import('../games/relaxing/BreathLanternGame'));
 
 const GAME_COMPONENTS: Record<string, React.LazyExoticComponent<React.FC<GameComponentProps>>> = {
   snake: SnakeGame,
   pong: PongGame,
   breakout: BreakoutGame,
   'star-dodge': StarDodgeGame,
+  'orbit-dash': OrbitDashGame,
   '2048': Game2048,
   'memory-match': MemoryMatchGame,
   sudoku: SudokuGame,
   'sliding-puzzle': SlidingPuzzleGame,
   minesweeper: MinesweeperGame,
   'lights-out': LightsOutGame,
+  nonogram: NonogramGame,
   'tic-tac-toe': TicTacToeGame,
   'reaction-test': ReactionTestGame,
   'color-match': ColorMatchGame,
@@ -67,12 +75,16 @@ const GAME_COMPONENTS: Record<string, React.LazyExoticComponent<React.FC<GameCom
   'midnight-trivia': MidnightTriviaGame,
   'maze-escape': MazeEscapeGame,
   'dungeon-hop': DungeonHopGame,
+  'void-jumper': VoidJumperGame,
   'hidden-objects': HiddenObjectsGame,
   'mini-detective': MiniDetectiveGame,
+  'cipher-break': CipherBreakGame,
   'night-fishing': NightFishingGame,
   'cozy-garden': CozyGardenGame,
+  'potion-lab': PotionLabGame,
   'starlight-connect': StarlightConnectGame,
   'zen-mandala': ZenMandalaGame,
+  'breath-lantern': BreathLanternGame,
 };
 
 interface GamePlayerPageProps {

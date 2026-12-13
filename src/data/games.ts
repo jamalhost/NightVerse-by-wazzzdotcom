@@ -60,8 +60,8 @@ export const GAMES_CATALOG: GameDefinition[] = [
     id: 'breakout',
     title: { id: 'Starlight Breakout', en: 'Starlight Breakout' },
     description: {
-      id: 'Hancurkan susunan balok langit malam dengan 4 formasi level dan balok berlapis baja.',
-      en: 'Shatter midnight crystal bricks across 4 stage formations with armored bricks and 3 lives.',
+      id: 'Hancurkan susunan balok langit malam dengan 6 formasi level dan balok berlapis baja.',
+      en: 'Shatter midnight crystal bricks across 6 stage formations with armored bricks and 3 lives.',
     },
     category: 'ARCADE',
     difficulty: 'medium',
@@ -69,14 +69,14 @@ export const GAMES_CATALOG: GameDefinition[] = [
     scoreUnit: 'pts',
     instructions: {
       id: [
-        'Pilih level awal (1–4) dan geser pemukul dengan sentuhan jari atau tombol Kiri/Kanan.',
+        'Pilih level awal (1–6) dan geser pemukul dengan sentuhan jari atau tombol Kiri/Kanan.',
         'Mulai Level 2, balok ungu berlapis baja membutuhkan 2 pantulan untuk hancur.',
         'Bersihkan semua balok untuk naik ke gelombang formasi berikutnya dengan 3 nyawa.',
       ],
       en: [
-        'Choose starting level (1–4) and slide the paddle via touch drag or Left/Right keys.',
+        'Choose starting level (1–6) and slide the paddle via touch drag or Left/Right keys.',
         'From Level 2 onward, armored violet bricks take 2 hits to shatter.',
-        'Clear every brick to advance through all midnight formations with 3 lives.',
+        'Clear every brick to advance through all 6 midnight formations with 3 lives.',
       ],
     },
     controlsHint: { id: 'Seret / Kiri-Kanan', en: 'Touch Drag / Left-Right' },
@@ -93,7 +93,7 @@ export const GAMES_CATALOG: GameDefinition[] = [
     },
     category: 'ARCADE',
     difficulty: 'medium',
-    status: 'new',
+    status: 'available',
     scoreUnit: 'pts',
     instructions: {
       id: [
@@ -108,6 +108,33 @@ export const GAMES_CATALOG: GameDefinition[] = [
       ],
     },
     controlsHint: { id: 'Seret / Kiri-Kanan / AD', en: 'Drag / Left-Right / AD' },
+    accentColor: '#6EB4FF',
+    estimatedMinutes: 3,
+  },
+  {
+    id: 'orbit-dash',
+    title: { id: 'Orbit Dash', en: 'Orbit Dash' },
+    description: {
+      id: 'Berpindah antara orbit dalam dan luar mengelilingi bulan sambil menghindari rintangan berputar di Phaser 3.',
+      en: 'Flip between inner and outer lunar orbits to dodge crimson barriers and catch energy rings in Phaser 3.',
+    },
+    category: 'ARCADE',
+    difficulty: 'medium',
+    status: 'new',
+    scoreUnit: 'pts',
+    instructions: {
+      id: [
+        'Pilih gelombang awal (W1–W5), lalu ketuk layar atau tekan Spasi untuk berpindah jalur orbit.',
+        'Tangkap cincin hijau (+20 poin) dan hindari penghalang merah yang melintas.',
+        'Kecepatan putar meningkat bertahap setiap 12 detik seiring naiknya gelombang.',
+      ],
+      en: [
+        'Choose starting wave (W1–W5), then tap or press Space to switch inner/outer orbits.',
+        'Grab green energy rings (+20 pts) and avoid crimson orbital hazards.',
+        'Orbit speed escalates every 12 seconds as new waves unlock.',
+      ],
+    },
+    controlsHint: { id: 'Ketuk / Spasi', en: 'Tap / Space' },
     accentColor: '#6EB4FF',
     estimatedMinutes: 3,
   },
@@ -171,8 +198,8 @@ export const GAMES_CATALOG: GameDefinition[] = [
     id: 'sudoku',
     title: { id: 'Night Sudoku', en: 'Night Sudoku' },
     description: {
-      id: '8 papan teka-teki angka 9x9 dari Mudah hingga Menantang dengan mode catatan dan petunjuk.',
-      en: '8 classic 9x9 logic puzzles from Easy to Hard with notes mode, conflict detection, and hints.',
+      id: '12 papan teka-teki angka 9x9 dari Mudah hingga Menantang dengan mode catatan dan petunjuk.',
+      en: '12 classic 9x9 logic puzzles from Easy to Hard with notes mode, conflict detection, and hints.',
     },
     category: 'PUZZLE',
     difficulty: 'hard',
@@ -180,12 +207,12 @@ export const GAMES_CATALOG: GameDefinition[] = [
     scoreUnit: 'pts',
     instructions: {
       id: [
-        'Pilih salah satu dari 8 papan Sudoku (Mudah #1–#3, Sedang #4–#6, Menantang #7–#8).',
+        'Pilih salah satu dari 12 papan Sudoku (Mudah #1–#4, Sedang #5–#8, Menantang #9–#12).',
         'Isi setiap baris, kolom, dan kotak 3x3 dengan angka 1–9 tanpa pengulangan.',
         'Aktifkan mode Catatan (Notes) atau gunakan Petunjuk jika membutuhkan bantuan.',
       ],
       en: [
-        'Choose from 8 curated Sudoku boards (Easy #1–#3, Medium #4–#6, Hard #7–#8).',
+        'Choose from 12 curated Sudoku boards (Easy #1–#4, Medium #5–#8, Hard #9–#12).',
         'Fill every row, column, and 3x3 box with digits 1–9 without repeats.',
         'Toggle Notes mode or tap Hint to reveal a valid cell.',
       ],
@@ -226,21 +253,21 @@ export const GAMES_CATALOG: GameDefinition[] = [
     id: 'minesweeper',
     title: { id: 'Night Minesweeper', en: 'Night Minesweeper' },
     description: {
-      id: 'Buka kotak aman dan tandai ranjau tersembunyi di 3 level grid tanpa meledakkan satu pun.',
-      en: 'Clear safe tiles and flag hidden mines across 3 grid difficulty levels without triggering a blast.',
+      id: 'Buka kotak aman dan tandai ranjau tersembunyi di 5 level grid dari 7x7 hingga 12x12 tanpa meledakkan satu pun.',
+      en: 'Clear safe tiles and flag hidden mines across 5 grid difficulty levels (7x7 to 12x12).',
     },
     category: 'PUZZLE',
     difficulty: 'medium',
-    status: 'new',
+    status: 'available',
     scoreUnit: 'pts',
     instructions: {
       id: [
-        'Pilih Level 1 (7x7), Level 2 (9x9), atau Level 3 (10x10) sebelum atau saat bermain.',
+        'Pilih salah satu dari 5 level grid (7x7, 8x8, 9x9, 10x10, atau 12x12).',
         'Ketukan pertama selalu dijamin aman membuka area awal.',
         'Gunakan tombol Mode Bendera (atau klik kanan) untuk menandai posisi ranjau.',
       ],
       en: [
-        'Select Level 1 (7x7), Level 2 (9x9), or Level 3 (10x10).',
+        'Select any of the 5 grid levels (7x7, 8x8, 9x9, 10x10, or 12x12).',
         'Your very first tap is guaranteed safe and opens an initial clearing.',
         'Switch to Flag Mode (or right-click) to mark suspected mines.',
       ],
@@ -253,8 +280,35 @@ export const GAMES_CATALOG: GameDefinition[] = [
     id: 'lights-out',
     title: { id: 'Moonlight Switch', en: 'Moonlight Switch' },
     description: {
-      id: 'Padamkan semua lampu ubin dalam 8 level teka-teki logika simetri dengan langkah sesedikit mungkin.',
-      en: 'Extinguish every glowing tile across 8 solvable logic levels using as few moves as possible.',
+      id: 'Padamkan semua lampu ubin dalam 12 level teka-teki logika simetri dengan langkah sesedikit mungkin.',
+      en: 'Extinguish every glowing tile across 12 solvable logic levels using as few moves as possible.',
+    },
+    category: 'PUZZLE',
+    difficulty: 'medium',
+    status: 'available',
+    scoreUnit: 'pts',
+    instructions: {
+      id: [
+        'Mengetuk sebuah ubin akan membalik status lampu ubin itu serta 4 tetangga tegak lurusnya.',
+        'Padamkan seluruh ubin pada papan untuk menuntaskan level.',
+        'Selesaikan semua 12 level dan usahakan mencapai target Par langkah!',
+      ],
+      en: [
+        'Tapping any tile toggles that tile plus its 4 orthogonal neighbors.',
+        'Turn off all glowing tiles on the board to clear the level.',
+        'Complete all 12 handcrafted levels and aim for the Par move count!',
+      ],
+    },
+    controlsHint: { id: 'Ketuk Ubin', en: 'Tap Tiles' },
+    accentColor: '#A78BFA',
+    estimatedMinutes: 4,
+  },
+  {
+    id: 'nonogram',
+    title: { id: 'Star Nonogram', en: 'Star Nonogram' },
+    description: {
+      id: 'Pecahkan 8 level teka-teki gambar logika 5x5 dan 6x6 menggunakan petunjuk deret angka tiap baris dan kolom.',
+      en: 'Solve 8 handcrafted 5x5 and 6x6 picture logic puzzles using row and column number clues.',
     },
     category: 'PUZZLE',
     difficulty: 'medium',
@@ -262,19 +316,19 @@ export const GAMES_CATALOG: GameDefinition[] = [
     scoreUnit: 'pts',
     instructions: {
       id: [
-        'Mengetuk sebuah ubin akan membalik status lampu ubin itu serta 4 tetangga tegak lurusnya.',
-        'Padamkan seluruh ubin pada papan untuk menuntaskan level.',
-        'Selesaikan semua 8 level dan usahakan mencapai target Par langkah!',
+        'Angka di tepi menunjukkan panjang kelompok kotak terisi berurutan di baris/kolom itu.',
+        'Gunakan mode Isi Kotak untuk mewarnai sel dan Tandai X untuk sel yang pasti kosong.',
+        'Tuntaskan semua 8 gambar piksel kosmos!',
       ],
       en: [
-        'Tapping any tile toggles that tile plus its 4 orthogonal neighbors.',
-        'Turn off all glowing tiles on the board to clear the level.',
-        'Complete all 8 handcrafted levels and aim for the Par move count!',
+        'Edge numbers indicate lengths of consecutive filled blocks in that row or column.',
+        'Use Fill mode to paint cells and Mark X to rule out empty cells.',
+        'Complete all 8 celestial pixel-art levels!',
       ],
     },
-    controlsHint: { id: 'Ketuk Ubin', en: 'Tap Tiles' },
-    accentColor: '#A78BFA',
-    estimatedMinutes: 4,
+    controlsHint: { id: 'Ketuk Sel / Tandai X', en: 'Tap Cell / Mark X' },
+    accentColor: '#6EB4FF',
+    estimatedMinutes: 5,
   },
 
   // CASUAL (3)
@@ -342,7 +396,7 @@ export const GAMES_CATALOG: GameDefinition[] = [
     },
     category: 'CASUAL',
     difficulty: 'easy',
-    status: 'new',
+    status: 'available',
     scoreUnit: 'pts',
     instructions: {
       id: [
@@ -420,21 +474,21 @@ export const GAMES_CATALOG: GameDefinition[] = [
     id: 'midnight-trivia',
     title: { id: 'Midnight Trivia', en: 'Midnight Trivia' },
     description: {
-      id: 'Kuis pengetahuan malam 5 level tema (Astronomi, Logika, Geografi, Sains, dan Game) dengan penjelasan.',
-      en: '5-level bilingual quiz across Astronomy, Logic Math, Geography, Science, and Gaming with explanations.',
+      id: 'Kuis pengetahuan malam 8 level tema (Astronomi, Logika, Geografi, Sains, Game, Teknologi, Sejarah, & Mitologi).',
+      en: '8-level bilingual quiz across Astronomy, Logic, Geography, Science, Gaming, Tech, History, & Mythology.',
     },
     category: 'QUIZ',
     difficulty: 'easy',
-    status: 'new',
+    status: 'available',
     scoreUnit: 'pts',
     instructions: {
       id: [
-        'Pilih salah satu dari 5 level tema kuis (5 pertanyaan per level).',
+        'Pilih salah satu dari 8 level tema kuis (5 pertanyaan per level).',
         'Jawab cepat dan pertahankan streak benar untuk bonus skor berlipat.',
         'Setiap jawaban langsung disertai fakta singkat agar makin seru.',
       ],
       en: [
-        'Pick any of the 5 themed quiz levels (5 questions per level).',
+        'Pick any of the 8 themed quiz levels (5 questions per level).',
         'Keep an unbroken answer streak for bonus score multipliers.',
         'Every answer reveals a concise explanation.',
       ],
@@ -444,13 +498,13 @@ export const GAMES_CATALOG: GameDefinition[] = [
     estimatedMinutes: 3,
   },
 
-  // ADVENTURE (2)
+  // ADVENTURE (3)
   {
     id: 'maze-escape',
     title: { id: 'Maze Escape', en: 'Maze Escape' },
     description: {
-      id: 'Jelajahi 6 level labirin reruntuhan bercahaya bulan dari 7x7 hingga 17x17 dan temukan gerbang keluar.',
-      en: 'Navigate 6 progressive moonlit labyrinths from 7x7 to 17x17 and find the exit portal.',
+      id: 'Jelajahi 10 level labirin reruntuhan bercahaya bulan dari 7x7 hingga 21x21 dan temukan gerbang keluar.',
+      en: 'Navigate 10 progressive moonlit labyrinths from 7x7 to 21x21 and find the exit portal.',
     },
     category: 'ADVENTURE',
     difficulty: 'medium',
@@ -460,12 +514,12 @@ export const GAMES_CATALOG: GameDefinition[] = [
       id: [
         'Gerakkan penjelajah melewati lorong menggunakan D-Pad sentuh, usap, atau panah.',
         'Kumpulkan lentera ungu di jalan untuk skor tambahan sebelum menuju gerbang hijau.',
-        'Pilih atau taklukkan seluruh 6 level labirin yang progresnya tersimpan otomatis.',
+        'Pilih atau taklukkan seluruh 10 level labirin yang progresnya tersimpan otomatis.',
       ],
       en: [
         'Move through corridors using touch D-Pad, swipe, or arrow keys.',
         'Grab violet lanterns for bonus points before reaching the green exit.',
-        'Advance or replay unlocked stages across all 6 labyrinth levels.',
+        'Advance or replay unlocked stages across all 10 labyrinth levels.',
       ],
     },
     controlsHint: { id: 'D-Pad / Usap / WASD', en: 'D-Pad / Swipe / WASD' },
@@ -477,28 +531,55 @@ export const GAMES_CATALOG: GameDefinition[] = [
     id: 'dungeon-hop',
     title: { id: 'Shadow Ruins', en: 'Shadow Ruins' },
     description: {
-      id: 'Petualangan taktis berbasis giliran di 5 lantai reruntuhan: ambil Kunci Bulan, hindari Penjaga Bayangan, dan keluar!',
-      en: 'Turn-based tactical adventure across 5 ruin floors: grab the Moon Key, outsmart Shadow Sentinels, and escape!',
+      id: 'Petualangan taktis berbasis giliran di 8 lantai reruntuhan: ambil Kunci Bulan, hindari Penjaga Bayangan, dan keluar!',
+      en: 'Turn-based tactical adventure across 8 ruin floors: grab the Moon Key, outsmart Shadow Sentinels, and escape!',
     },
     category: 'ADVENTURE',
     difficulty: 'medium',
-    status: 'new',
+    status: 'available',
     scoreUnit: 'floors',
     instructions: {
       id: [
         'Setiap langkahmu diikuti 1 langkah oleh Penjaga Bayangan—perhatikan panah arah gerak penjaga.',
         'Ambil Kunci Bulan (emas) untuk membuka Gerbang Rune hijau, lalu melangkahlah keluar.',
-        'Tersedia 5 lantai berurutan dengan tata letak dan tantangan baru di tiap lantai.',
+        'Tersedia 8 lantai berurutan dengan tata letak dan tantangan baru di tiap lantai.',
       ],
       en: [
         'Each step you take advances Shadow Sentinels by 1 step—watch their next-move arrows.',
         'Pick up the golden Moon Key to unlock the green Rune Gate, then step inside.',
-        'Clear all 5 progressively tricky dungeon floors.',
+        'Clear all 8 progressively tricky dungeon floors.',
       ],
     },
     controlsHint: { id: 'D-Pad / Usap / WASD', en: 'D-Pad / Swipe / WASD' },
     accentColor: '#A78BFA',
     estimatedMinutes: 5,
+  },
+  {
+    id: 'void-jumper',
+    title: { id: 'Moon Leap', en: 'Moon Leap' },
+    description: {
+      id: 'Lompati pijakan melayang menembus 6 menara langit malam hingga puncak 900m tanpa terjatuh ke kehampaan.',
+      en: 'Bounce upward across floating lunar ledges through 6 night-tower stages up to 900m.',
+    },
+    category: 'ADVENTURE',
+    difficulty: 'medium',
+    status: 'new',
+    scoreUnit: 'pts',
+    instructions: {
+      id: [
+        'Karakter melompat otomatis setiap menyentuh pijakan; gunakan Kiri/Kanan atau panah/A-D untuk mengarahkan.',
+        'Pijakan ungu memantulkanmu jauh lebih tinggi untuk melompati jarak lebar.',
+        'Capai target ketinggian di tiap tahap untuk membuka 6 menara langit malam.',
+      ],
+      en: [
+        'Auto-bounce off platforms and steer left or right with buttons, touch, or A/D keys.',
+        'Violet spring ledges launch you extra high.',
+        'Hit the target altitude on each stage to unlock all 6 tower levels.',
+      ],
+    },
+    controlsHint: { id: 'Kiri-Kanan / Sentuh', en: 'Left-Right / Touch' },
+    accentColor: '#4ADE80',
+    estimatedMinutes: 4,
   },
 
   // MYSTERY (2)
@@ -558,8 +639,35 @@ export const GAMES_CATALOG: GameDefinition[] = [
     coverImage: '/src/assets/images/mini_detective_noir_1797177356977.jpg',
     estimatedMinutes: 6,
   },
+  {
+    id: 'cipher-break',
+    title: { id: 'Midnight Cipher', en: 'Midnight Cipher' },
+    description: {
+      id: 'Pecahkan 6 transmisi sandi rahasia malam hari dengan memutar dial pergeseran huruf dan membaca petunjuk.',
+      en: 'Decode 6 nocturnal Caesar-shift transmissions using an interactive shift dial and case hints.',
+    },
+    category: 'MYSTERY',
+    difficulty: 'medium',
+    status: 'new',
+    scoreUnit: 'pts',
+    instructions: {
+      id: [
+        'Putar dial Pergeseran Mundur (−) atau (+) untuk menggeser kembali huruf-huruf sandi.',
+        'Amati Pratinjau Dekode hingga membentuk kata kunci yang sesuai dengan konteks kasus.',
+        'Selesaikan semua 6 kasus rahasia menara malam!',
+      ],
+      en: [
+        'Adjust the backward shift dial (− / +) to shift encrypted letters back into place.',
+        'Watch the Decoded Preview until a meaningful keyword emerges.',
+        'Crack all 6 midnight transmissions!',
+      ],
+    },
+    controlsHint: { id: 'Dial Geser − / +', en: 'Shift Dial − / +' },
+    accentColor: '#A78BFA',
+    estimatedMinutes: 4,
+  },
 
-  // SIMULATION (2)
+  // SIMULATION (3)
   {
     id: 'night-fishing',
     title: { id: 'Night Fishing', en: 'Night Fishing' },
@@ -585,8 +693,8 @@ export const GAMES_CATALOG: GameDefinition[] = [
     },
     controlsHint: { id: 'Lempar & Tarik', en: 'Cast & Reel' },
     accentColor: '#6EB4FF',
-    coverImage: '/src/assets/images/night_fishing_lake_1797177355940.jpg',
     estimatedMinutes: 5,
+    coverImage: '/src/assets/images/night_fishing_lake_1797177355940.jpg',
   },
   {
     id: 'cozy-garden',
@@ -616,14 +724,41 @@ export const GAMES_CATALOG: GameDefinition[] = [
     coverImage: '/src/assets/images/cozy_garden_greenhouse_1797177356476.jpg',
     estimatedMinutes: 5,
   },
+  {
+    id: 'potion-lab',
+    title: { id: 'Astral Apothecary', en: 'Astral Apothecary' },
+    description: {
+      id: 'Racik 6 level ramuan malam dari Daun Bulan hingga Embun Malam sambil menjaga suhu kuali tetap ideal.',
+      en: 'Brew 6 escalating nocturnal potion orders by balancing arcane herbs and cauldron heat.',
+    },
+    category: 'SIMULATION',
+    difficulty: 'easy',
+    status: 'new',
+    scoreUnit: 'pts',
+    instructions: {
+      id: [
+        'Tambahkan bahan sesuai takaran pada kartu pesanan ramuan.',
+        'Gunakan tombol Panaskan dan Dinginkan agar suhu kuali berada di zona hijau target.',
+        'Ketuk Sajikan Ramuan untuk menuntaskan Level 1 hingga Level 6!',
+      ],
+      en: [
+        'Add ingredients matching the exact recipe counts on the order card.',
+        'Use Heat and Cool controls to keep cauldron temperature inside the green target band.',
+        'Tap Serve Potion to complete all 6 apothecary levels!',
+      ],
+    },
+    controlsHint: { id: 'Racik Bahan & Suhu', en: 'Mix & Temp Control' },
+    accentColor: '#4ADE80',
+    estimatedMinutes: 4,
+  },
 
-  // RELAXING (2)
+  // RELAXING (3)
   {
     id: 'starlight-connect',
     title: { id: 'Starlight Connect', en: 'Starlight Connect' },
     description: {
-      id: 'Hubungkan bintang-bintang malam di 6 rasi bercahaya tenang sambil mendengarkan nada lonceng lembut.',
-      en: 'Trace 6 serene midnight constellations star by star with gentle chime harmonies.',
+      id: 'Hubungkan bintang-bintang malam di 8 rasi bercahaya tenang sambil mendengarkan nada lonceng lembut.',
+      en: 'Trace 8 serene midnight constellations star by star with gentle chime harmonies.',
     },
     category: 'RELAXING',
     difficulty: 'easy',
@@ -633,12 +768,12 @@ export const GAMES_CATALOG: GameDefinition[] = [
       id: [
         'Ketuk bintang secara berurutan dari angka 1 untuk merangkai pola rasi.',
         'Tidak ada batas waktu atau hukuman—nikmati alunan nada lembut setiap koneksi.',
-        'Selesaikan pola untuk membuka hingga 6 rasi bintang malam.',
+        'Selesaikan pola untuk membuka hingga 8 rasi bintang malam.',
       ],
       en: [
         'Tap stars in numbered order to weave the constellation.',
         'No timers or penalties—enjoy soft chimes with each celestial link.',
-        'Complete patterns to unlock all 6 night sky constellations.',
+        'Complete patterns to unlock all 8 night sky constellations.',
       ],
     },
     controlsHint: { id: 'Ketuk Bintang', en: 'Tap Stars' },
@@ -649,8 +784,35 @@ export const GAMES_CATALOG: GameDefinition[] = [
     id: 'zen-mandala',
     title: { id: 'Zen Harmonies', en: 'Zen Harmonies' },
     description: {
-      id: 'Ikuti alunan 6 level melodi pad pentatonik malam yang menenangkan atau mainkan bebas tanpa batas waktu.',
-      en: 'Echo 6 gentle pentatonic pad melody levels or unwind in Free Harmony mode with zero timers.',
+      id: 'Ikuti alunan 8 level melodi pad pentatonik malam yang menenangkan atau mainkan bebas tanpa batas waktu.',
+      en: 'Echo 8 gentle pentatonic pad melody levels or unwind in Free Harmony mode with zero timers.',
+    },
+    category: 'RELAXING',
+    difficulty: 'easy',
+    status: 'available',
+    scoreUnit: 'pts',
+    instructions: {
+      id: [
+        'Dengarkan dan perhatikan urutan cahaya pada 6 kelopak nada malam.',
+        'Ulangi urutan ketukan tersebut untuk menuntaskan Level 1 sampai Level 8.',
+        'Gunakan mode Bebas kapan saja untuk memainkan nada pentatonik sesuai suasanamu.',
+      ],
+      en: [
+        'Watch and listen to the glowing sequence across 6 midnight chime petals.',
+        'Echo the sequence back gently to progress through Levels 1 to 8.',
+        'Switch to Free Harmony mode anytime to improvise calming notes.',
+      ],
+    },
+    controlsHint: { id: 'Ketuk Kelopak Nada', en: 'Tap Chime Petals' },
+    accentColor: '#A78BFA',
+    estimatedMinutes: 3,
+  },
+  {
+    id: 'breath-lantern',
+    title: { id: 'Moonlight Breath', en: 'Moonlight Breath' },
+    description: {
+      id: 'Panduan pernapasan malam 4 ritme tenang (Box 4-4-4-4, 4-7-8, Koheren 5-5, Ombak Malam) bersama lentera bulan.',
+      en: 'Guided nocturnal breathing companion with 4 calming cadence presets and gentle halo chimes.',
     },
     category: 'RELAXING',
     difficulty: 'easy',
@@ -658,17 +820,17 @@ export const GAMES_CATALOG: GameDefinition[] = [
     scoreUnit: 'pts',
     instructions: {
       id: [
-        'Dengarkan dan perhatikan urutan cahaya pada 6 kelopak nada malam.',
-        'Ulangi urutan ketukan tersebut untuk menuntaskan Level 1 sampai Level 6.',
-        'Gunakan mode Bebas kapan saja untuk memainkan nada pentatonik sesuai suasanamu.',
+        'Pilih salah satu dari 4 ritme pernapasan sesuai kebutuhan relaksasimu malam ini.',
+        'Ikuti lingkaran cahaya yang mengembang saat menarik napas dan menguncup saat menghembuskan.',
+        'Selesaikan sesi kapan pun kamu merasa lebih tenang.',
       ],
       en: [
-        'Watch and listen to the glowing sequence across 6 midnight chime petals.',
-        'Echo the sequence back gently to progress through Levels 1 to 6.',
-        'Switch to Free Harmony mode anytime to improvise calming notes.',
+        'Pick any of the 4 breathing cadences tailored for evening relaxation.',
+        'Follow the glowing halo expanding on inhale and softly contracting on exhale.',
+        'Complete your session whenever you feel centered and calm.',
       ],
     },
-    controlsHint: { id: 'Ketuk Kelopak Nada', en: 'Tap Chime Petals' },
+    controlsHint: { id: 'Ikuti Ritme Lentera', en: 'Follow Halo Cadence' },
     accentColor: '#A78BFA',
     estimatedMinutes: 3,
   },

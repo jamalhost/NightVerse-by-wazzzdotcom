@@ -21,6 +21,8 @@ const ZEN_LEVELS: Array<{ level: number; name: { id: string; en: string }; seque
   { level: 4, name: { id: 'Lv 4 · Cahaya Utara', en: 'Lv 4 · Borealis' }, sequence: [5, 3, 1, 4, 0, 2] },
   { level: 5, name: { id: 'Lv 5 · Lentera Langit', en: 'Lv 5 · Sky Lantern' }, sequence: [2, 0, 4, 5, 3, 1, 4] },
   { level: 6, name: { id: 'Lv 6 · Harmoni Purnama', en: 'Lv 6 · Full Moon Choir' }, sequence: [0, 2, 4, 5, 3, 1, 4, 5] },
+  { level: 7, name: { id: 'Lv 7 · Gema Samudra', en: 'Lv 7 · Ocean Echo' }, sequence: [4, 2, 0, 1, 3, 5, 2, 4, 0] },
+  { level: 8, name: { id: 'Lv 8 · Simfoni Kosmos', en: 'Lv 8 · Cosmos Symphony' }, sequence: [0, 3, 5, 2, 4, 1, 5, 3, 0, 4] },
 ];
 
 export const ZenMandalaGame: React.FC<GameComponentProps> = ({

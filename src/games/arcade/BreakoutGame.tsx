@@ -75,7 +75,7 @@ export const BreakoutGame: React.FC<GameComponentProps> = ({
         const bh = 18;
         const gap = 8;
         const startX = (W - (cols * bw + (cols - 1) * gap)) / 2 + bw / 2;
-        const formation = ((this.wave - 1) % 4) + 1;
+        const formation = ((this.wave - 1) % 6) + 1;
 
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
@@ -84,9 +84,13 @@ export const BreakoutGame: React.FC<GameComponentProps> = ({
             else if (formation === 2) include = Math.abs(c - 3) + Math.abs(r - 2) <= 3;
             else if (formation === 3) include = c !== 2 && c !== 4;
             else if (formation === 4) include = !(r === 2 && c > 0 && c < 6);
+            else if (formation === 5) include = (r + c) % 2 === 0 || r === 0;
+            else if (formation === 6) include = r === 0 || c === 0 || c === cols - 1 || (r === 3 && c >= 2 && c <= 4);
 
             if (!include) continue;
-            const armored = this.wave >= 2 && r === 0 && c % 2 === 0;
+            const armored =
+              (this.wave >= 2 && r === 0 && c % 2 === 0) ||
+              (this.wave >= 5 && r === 1 && c === 3);
             const rect = this.add.rectangle(
               startX + c * (bw + gap),
               46 + r * (bh + gap),
@@ -234,8 +238,8 @@ export const BreakoutGame: React.FC<GameComponentProps> = ({
   return (
     <div className="w-full max-w-lg flex flex-col items-center gap-3.5">
       <div className="w-full flex items-center justify-between gap-2 text-xs text-[#8996A8] px-1 font-mono-num">
-        <div className="flex items-center gap-1">
-          {[1, 2, 3, 4].map((lvl) => (
+        <div className="flex items-center gap-1 flex-wrap">
+          {[1, 2, 3, 4, 5, 6].map((lvl) => (
             <button
               key={lvl}
               type="button"
